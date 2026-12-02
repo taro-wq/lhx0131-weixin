@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资讯管理 — 微信管理后台</title>
+  <!-- 姓名：刘恒湘    学号：2026XXXXXX    时间：2026-11-30    文件：admin/articles.html（资讯管理） -->
+  <link rel="icon" href="../images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/liuhengxiang.css">
+</head>
+<body class="lhx-admin">
+  <aside class="lhx-admin__sidebar">
+    <div class="lhx-admin__logo">
+      <svg class="lhx-icon lhx-logo__mark"><use href="../images/icons/sprite.svg#lhx-i-logo"></use></svg>
+      <div><b>微信管理后台</b><small>LHX ADMIN</small></div>
+    </div>
+    <nav class="lhx-admin__nav">
+      <a class="lhx-admin__link" data-page="dashboard" href="dashboard.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-dashboard"></use></svg>仪表盘
+      </a>
+      <a class="lhx-admin__link" data-page="articles" href="articles.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-article"></use></svg>资讯管理
+      </a>
+      <a class="lhx-admin__link" data-page="categories" href="categories.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-category"></use></svg>分类管理
+      </a>
+      <a class="lhx-admin__link" data-page="users" href="users.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-users"></use></svg>用户管理
+      </a>
+      <a class="lhx-admin__link" data-page="comments" href="comments.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-comment"></use></svg>评论管理
+      </a>
+      <a class="lhx-admin__link" data-page="contacts" href="contacts.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/wechat.svg#lhx-wx-contacts"></use></svg>联系人管理
+      </a>
+    </nav>
+    <div class="lhx-admin__side-foot">
+      <a href="../index.html" style="color:rgba(255,255,255,.55)">← 返回前台</a><br><br>
+      © 2026 刘恒湘 · 三级项目
+    </div>
+  </aside>
+
+  <div class="lhx-admin__main">
+    <header class="lhx-admin__topbar">
+      <div>
+        <h1>资讯管理</h1>
+        <p>支持新增、编辑、删除、搜索与分页，字段覆盖前台列表与详情</p>
+      </div>
+      <div class="lhx-admin__user">
+        <span id="lhxAdminName">加载中…</span>
+        <img id="lhxAdminAvatar" src="../images/avatars/avatar-1.svg" alt="管理员头像">
+        <button class="lhx-icon-btn" type="button" id="lhxAdminLogout" title="退出登录">
+          <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-logout"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="lhx-table-card">
+      <div class="lhx-table-toolbar">
+        <div class="lhx-table-toolbar__left">
+          <h3>资讯列表</h3>
+          <input class="lhx-input" type="search" id="lhxArticleSearch" placeholder="搜索标题或摘要…" style="width:220px">
+          <select class="lhx-select" id="lhxArticleCategoryFilter">
+            <option value="0">全部分类</option>
+          </select>
+        </div>
+        <button class="lhx-btn lhx-btn--s" type="button" id="lhxArticleAdd">
+          <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-plus"></use></svg>
+          新增资讯
+        </button>
+      </div>
+      <div class="lhx-table-wrap">
+        <table class="lhx-table">
+          <thead>
+            <tr>
+              <th style="width:64px">ID</th>
+              <th style="width:86px">封面</th>
+              <th>标题</th>
+              <th style="width:96px">分类</th>
+              <th style="width:100px">作者</th>
+              <th style="width:84px">阅读</th>
+              <th style="width:80px">状态</th>
+              <th style="width:118px">发布时间</th>
+              <th style="width:132px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="lhxArticleTable">
+            <tr><td colspan="9"><div class="lhx-loading">正在加载资讯…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lhx-table-pager" id="lhxArticlePager"></div>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="lhx-modal" id="lhxArticleModal">
+    <div class="lhx-modal__mask"></div>
+    <div class="lhx-modal__dialog">
+      <div class="lhx-modal__head">
+        <h3 id="lhxArticleModalTitle">新增资讯</h3>
+        <button class="lhx-icon-btn" type="button" data-close>
+          <svg class="lhx-icon"><use href="../images/icons/sprite.svg#lhx-i-close"></use></svg>
+        </button>
+      </div>
+      <form id="lhxArticleForm">
+        <div class="lhx-modal__body">
+          <div class="lhx-form-grid">
+            <div class="lhx-field lhx-field--full">
+              <label class="lhx-field__label" for="lhxArticleTitle">标题</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxArticleTitle" maxlength="80" placeholder="请输入资讯标题" style="padding-left:14px">
+              </div>
+              <div class="lhx-field__error" id="lhxArticleTitleError"></div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxArticleCategory">分类</label>
+              <div class="lhx-field__control">
+                <select id="lhxArticleCategory" style="padding-left:14px"></select>
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxArticleAuthor">作者</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxArticleAuthor" maxlength="30" placeholder="微信团队" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxArticleCover">封面</label>
+              <div class="lhx-field__control">
+                <select id="lhxArticleCover" style="padding-left:14px">
+                  <option value="images/covers/cover-1.svg">封面 1 · 绿色渐变</option>
+                  <option value="images/covers/cover-2.svg">封面 2 · 深色线条</option>
+                  <option value="images/covers/cover-3.svg">封面 3 · 浅绿几何</option>
+                  <option value="images/covers/cover-4.svg">封面 4 · 深色数据</option>
+                  <option value="images/covers/cover-5.svg">封面 5 · 同心圆</option>
+                  <option value="images/covers/cover-6.svg">封面 6 · 浅色放射</option>
+                </select>
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxArticleStatus">状态</label>
+              <div class="lhx-field__control">
+                <select id="lhxArticleStatus" style="padding-left:14px">
+                  <option value="1">已发布</option>
+                  <option value="0">草稿</option>
+                </select>
+              </div>
+            </div>
+            <div class="lhx-field lhx-field--full">
+              <label class="lhx-field__label" for="lhxArticleSummary">摘要（列表展示）</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxArticleSummary" maxlength="200" placeholder="一句话概括文章内容" style="padding-left:14px">
+              </div>
+              <div class="lhx-field__error" id="lhxArticleSummaryError"></div>
+            </div>
+            <div class="lhx-field lhx-field--full">
+              <label class="lhx-field__label" for="lhxArticleContent">正文 HTML</label>
+              <div class="lhx-field__control">
+                <textarea id="lhxArticleContent" placeholder="&lt;p&gt;正文段落&lt;/p&gt;&lt;h2&gt;小标题&lt;/h2&gt;" style="min-height:180px"></textarea>
+              </div>
+              <div class="lhx-field__error" id="lhxArticleContentError"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lhx-modal__foot">
+          <button class="lhx-btn lhx-btn--s lhx-btn--ghost" type="button" data-close>取消</button>
+          <button class="lhx-btn lhx-btn--s" type="submit" id="lhxArticleSave">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-articles.js"></script>
+</body>
+</html>

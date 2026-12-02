@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 — 微信管理后台</title>
+  <!-- 姓名：刘恒湘    学号：2026XXXXXX    时间：2026-11-30    文件：admin/users.html（用户管理） -->
+  <link rel="icon" href="../images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/liuhengxiang.css">
+</head>
+<body class="lhx-admin">
+  <aside class="lhx-admin__sidebar">
+    <div class="lhx-admin__logo">
+      <svg class="lhx-icon lhx-logo__mark"><use href="../images/icons/sprite.svg#lhx-i-logo"></use></svg>
+      <div><b>微信管理后台</b><small>LHX ADMIN</small></div>
+    </div>
+    <nav class="lhx-admin__nav">
+      <a class="lhx-admin__link" data-page="dashboard" href="dashboard.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-dashboard"></use></svg>仪表盘
+      </a>
+      <a class="lhx-admin__link" data-page="articles" href="articles.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-article"></use></svg>资讯管理
+      </a>
+      <a class="lhx-admin__link" data-page="categories" href="categories.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-category"></use></svg>分类管理
+      </a>
+      <a class="lhx-admin__link" data-page="users" href="users.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-users"></use></svg>用户管理
+      </a>
+      <a class="lhx-admin__link" data-page="comments" href="comments.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-comment"></use></svg>评论管理
+      </a>
+      <a class="lhx-admin__link" data-page="contacts" href="contacts.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/wechat.svg#lhx-wx-contacts"></use></svg>联系人管理
+      </a>
+    </nav>
+    <div class="lhx-admin__side-foot">
+      <a href="../index.html" style="color:rgba(255,255,255,.55)">← 返回前台</a><br><br>
+      © 2026 刘恒湘 · 三级项目
+    </div>
+  </aside>
+
+  <div class="lhx-admin__main">
+    <header class="lhx-admin__topbar">
+      <div>
+        <h1>用户管理</h1>
+        <p>管理前台注册用户与管理员账号，可修改角色、状态与重置密码</p>
+      </div>
+      <div class="lhx-admin__user">
+        <span id="lhxAdminName">加载中…</span>
+        <img id="lhxAdminAvatar" src="../images/avatars/avatar-1.svg" alt="管理员头像">
+        <button class="lhx-icon-btn" type="button" id="lhxAdminLogout" title="退出登录">
+          <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-logout"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="lhx-table-card">
+      <div class="lhx-table-toolbar">
+        <div class="lhx-table-toolbar__left">
+          <h3>用户列表</h3>
+          <input class="lhx-input" type="search" id="lhxUserSearch" placeholder="搜索用户名、昵称或邮箱…" style="width:240px">
+          <select class="lhx-select" id="lhxUserRoleFilter">
+            <option value="">全部角色</option>
+            <option value="admin">管理员</option>
+            <option value="user">普通用户</option>
+          </select>
+        </div>
+        <button class="lhx-btn lhx-btn--s" type="button" id="lhxUserAdd">
+          <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-plus"></use></svg>
+          新增用户
+        </button>
+      </div>
+      <div class="lhx-table-wrap">
+        <table class="lhx-table">
+          <thead>
+            <tr>
+              <th style="width:60px">ID</th>
+              <th style="width:64px">头像</th>
+              <th style="width:130px">用户名</th>
+              <th style="width:130px">昵称</th>
+              <th>邮箱</th>
+              <th style="width:90px">角色</th>
+              <th style="width:80px">状态</th>
+              <th style="width:118px">注册时间</th>
+              <th style="width:132px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="lhxUserTable">
+            <tr><td colspan="9"><div class="lhx-loading">正在加载用户…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lhx-table-pager" id="lhxUserPager"></div>
+    </div>
+  </div>
+
+  <div class="lhx-modal" id="lhxUserModal">
+    <div class="lhx-modal__mask"></div>
+    <div class="lhx-modal__dialog" style="max-width:560px">
+      <div class="lhx-modal__head">
+        <h3 id="lhxUserModalTitle">新增用户</h3>
+        <button class="lhx-icon-btn" type="button" data-close>
+          <svg class="lhx-icon"><use href="../images/icons/sprite.svg#lhx-i-close"></use></svg>
+        </button>
+      </div>
+      <form id="lhxUserForm">
+        <div class="lhx-modal__body">
+          <div class="lhx-form-grid">
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxUserUsername">用户名</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxUserUsername" maxlength="16" placeholder="字母开头 3-16 位" style="padding-left:14px">
+              </div>
+              <div class="lhx-field__error" id="lhxUserUsernameError"></div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxUserNickname">昵称</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxUserNickname" maxlength="16" placeholder="显示名称" style="padding-left:14px">
+              </div>
+              <div class="lhx-field__error" id="lhxUserNicknameError"></div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxUserEmail">邮箱</label>
+              <div class="lhx-field__control">
+                <input type="email" id="lhxUserEmail" maxlength="60" placeholder="name@example.com" style="padding-left:14px">
+              </div>
+              <div class="lhx-field__error" id="lhxUserEmailError"></div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxUserPassword">密码</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxUserPassword" maxlength="20" placeholder="6-20 位字母与数字" style="padding-left:14px">
+              </div>
+              <div class="lhx-field__error" id="lhxUserPasswordError"></div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxUserRole">角色</label>
+              <div class="lhx-field__control">
+                <select id="lhxUserRole" style="padding-left:14px">
+                  <option value="user">普通用户</option>
+                  <option value="admin">管理员</option>
+                </select>
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxUserStatus">状态</label>
+              <div class="lhx-field__control">
+                <select id="lhxUserStatus" style="padding-left:14px">
+                  <option value="1">正常</option>
+                  <option value="0">禁用</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="lhx-muted" style="font-size:12px;margin-top:4px" id="lhxUserPasswordTip">编辑时密码留空表示不修改</p>
+        </div>
+        <div class="lhx-modal__foot">
+          <button class="lhx-btn lhx-btn--s lhx-btn--ghost" type="button" data-close>取消</button>
+          <button class="lhx-btn lhx-btn--s" type="submit" id="lhxUserSave">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-users.js"></script>
+</body>
+</html>

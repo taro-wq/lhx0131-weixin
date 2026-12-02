@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系人管理 — 微信管理后台</title>
+  <!-- 姓名：刘恒湘    学号：2026XXXXXX    时间：2026-11-30    文件：admin/contacts.html（联系人管理） -->
+  <link rel="icon" href="../images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/liuhengxiang.css">
+</head>
+<body class="lhx-admin">
+  <aside class="lhx-admin__sidebar">
+    <div class="lhx-admin__logo">
+      <svg class="lhx-icon lhx-logo__mark"><use href="../images/icons/sprite.svg#lhx-i-logo"></use></svg>
+      <div><b>微信管理后台</b><small>LHX ADMIN</small></div>
+    </div>
+    <nav class="lhx-admin__nav">
+      <a class="lhx-admin__link" data-page="dashboard" href="dashboard.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-dashboard"></use></svg>仪表盘
+      </a>
+      <a class="lhx-admin__link" data-page="articles" href="articles.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-article"></use></svg>资讯管理
+      </a>
+      <a class="lhx-admin__link" data-page="categories" href="categories.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-category"></use></svg>分类管理
+      </a>
+      <a class="lhx-admin__link" data-page="users" href="users.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-users"></use></svg>用户管理
+      </a>
+      <a class="lhx-admin__link" data-page="comments" href="comments.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-comment"></use></svg>评论管理
+      </a>
+      <a class="lhx-admin__link" data-page="contacts" href="contacts.html">
+        <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/wechat.svg#lhx-wx-contacts"></use></svg>联系人管理
+      </a>
+    </nav>
+    <div class="lhx-admin__side-foot">
+      <a href="../index.html" style="color:rgba(255,255,255,.55)">← 返回前台</a><br><br>
+      © 2026 刘恒湘 · 三级项目
+    </div>
+  </aside>
+
+  <div class="lhx-admin__main">
+    <header class="lhx-admin__topbar">
+      <div>
+        <h1>联系人管理</h1>
+        <p>维护微信客户端的联系人、群聊与服务号数据（对应表 lhx_contacts）</p>
+      </div>
+      <div class="lhx-admin__user">
+        <span id="lhxAdminName">加载中…</span>
+        <img id="lhxAdminAvatar" src="../images/avatars/avatar-1.svg" alt="管理员头像">
+        <button class="lhx-icon-btn" type="button" id="lhxAdminLogout" title="退出登录">
+          <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-logout"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="lhx-table-card">
+      <div class="lhx-table-toolbar">
+        <div class="lhx-table-toolbar__left">
+          <h3>联系人列表</h3>
+          <input class="lhx-input" type="search" id="lhxContactSearch" placeholder="搜索昵称、备注或微信号…" style="width:240px">
+          <select class="lhx-select" id="lhxContactKindFilter">
+            <option value="">全部类型</option>
+            <option value="person">好友</option>
+            <option value="group">群聊</option>
+            <option value="official">公众号 / 服务号</option>
+            <option value="helper">系统助手</option>
+          </select>
+        </div>
+        <button class="lhx-btn lhx-btn--s" type="button" id="lhxContactAdd">
+          <svg class="lhx-icon lhx-icon--s"><use href="../images/icons/sprite.svg#lhx-i-plus"></use></svg>
+          新增联系人
+        </button>
+      </div>
+      <div class="lhx-table-wrap">
+        <table class="lhx-table">
+          <thead>
+            <tr>
+              <th style="width:56px">ID</th>
+              <th style="width:60px">头像</th>
+              <th style="width:160px">备注 / 昵称</th>
+              <th style="width:140px">微信号</th>
+              <th style="width:100px">类型</th>
+              <th style="width:130px">地区 / 人数</th>
+              <th style="width:90px">会话数</th>
+              <th style="width:70px">首字母</th>
+              <th style="width:70px">星标</th>
+              <th style="width:132px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="lhxContactTable">
+            <tr><td colspan="10"><div class="lhx-loading">正在加载联系人…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lhx-table-pager" id="lhxContactPager"></div>
+    </div>
+  </div>
+
+  <div class="lhx-modal" id="lhxContactModal">
+    <div class="lhx-modal__mask"></div>
+    <div class="lhx-modal__dialog" style="max-width:640px">
+      <div class="lhx-modal__head">
+        <h3 id="lhxContactModalTitle">新增联系人</h3>
+        <button class="lhx-icon-btn" type="button" data-close>
+          <svg class="lhx-icon"><use href="../images/icons/sprite.svg#lhx-i-close"></use></svg>
+        </button>
+      </div>
+      <form id="lhxContactForm">
+        <div class="lhx-modal__body">
+          <div class="lhx-form-grid">
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactNickname">昵称</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxContactNickname" maxlength="30" placeholder="联系人昵称" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactRemark">备注名</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxContactRemark" maxlength="30" placeholder="选填，优先展示" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactWechatId">微信号</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxContactWechatId" maxlength="30" placeholder="字母、数字或下划线" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactKind">类型</label>
+              <div class="lhx-field__control">
+                <select id="lhxContactKind" style="padding-left:14px">
+                  <option value="person">好友</option>
+                  <option value="group">群聊</option>
+                  <option value="official">公众号 / 服务号</option>
+                  <option value="helper">系统助手</option>
+                </select>
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactAvatar">头像</label>
+              <div class="lhx-field__control">
+                <select id="lhxContactAvatar" style="padding-left:14px">
+                  <option value="images/avatars/avatar-1.svg">头像 1</option>
+                  <option value="images/avatars/avatar-2.svg">头像 2</option>
+                  <option value="images/avatars/avatar-3.svg">头像 3</option>
+                  <option value="images/avatars/avatar-4.svg">头像 4</option>
+                  <option value="images/avatars/avatar-5.svg">头像 5</option>
+                  <option value="images/avatars/avatar-6.svg">头像 6（咪）</option>
+                  <option value="images/avatars/avatar-7.svg">头像 7（宝）</option>
+                  <option value="images/avatars/avatar-8.svg">头像 8（助）</option>
+                  <option value="images/avatars/avatar-9.svg">头像 9（明）</option>
+                  <option value="images/avatars/avatar-10.svg">头像 10（远）</option>
+                  <option value="images/avatars/avatar-11.svg">头像 11（雨）</option>
+                  <option value="images/avatars/avatar-12.svg">头像 12（陈）</option>
+                  <option value="images/avatars/avatar-13.svg">头像 13（妈）</option>
+                  <option value="images/avatars/group-1.svg">群头像 1</option>
+                  <option value="images/avatars/group-2.svg">群头像 2</option>
+                  <option value="images/avatars/group-3.svg">群头像 3</option>
+                  <option value="images/avatars/official.svg">公众号图标</option>
+                  <option value="images/avatars/official-2.svg">服务号图标</option>
+                  <option value="images/avatars/pay.svg">微信支付图标</option>
+                  <option value="images/avatars/helper.svg">文件传输助手图标</option>
+                </select>
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactMemberCount">群成员数</label>
+              <div class="lhx-field__control">
+                <input type="number" id="lhxContactMemberCount" min="0" max="5000" value="0" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactRegion">地区</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxContactRegion" maxlength="30" placeholder="如：辽宁 大连" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactSignature">个性签名</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxContactSignature" maxlength="60" placeholder="选填" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactTags">标签</label>
+              <div class="lhx-field__control">
+                <input type="text" id="lhxContactTags" maxlength="60" placeholder="逗号分隔，如：同学,项目" style="padding-left:14px">
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactLetter">首字母</label>
+              <div class="lhx-field__control">
+                <select id="lhxContactLetter" style="padding-left:14px">
+                  <option value="#">#</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                  <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                  <option value="G">G</option><option value="H">H</option><option value="J">J</option>
+                  <option value="K">K</option><option value="L">L</option><option value="M">M</option>
+                  <option value="N">N</option><option value="P">P</option><option value="Q">Q</option>
+                  <option value="R">R</option><option value="S">S</option><option value="T">T</option>
+                  <option value="W">W</option><option value="X">X</option><option value="Y">Y</option>
+                  <option value="Z">Z</option>
+                </select>
+              </div>
+            </div>
+            <div class="lhx-field">
+              <label class="lhx-field__label" for="lhxContactStarred">星标朋友</label>
+              <div class="lhx-field__control">
+                <select id="lhxContactStarred" style="padding-left:14px">
+                  <option value="0">否</option>
+                  <option value="1">是</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lhx-modal__foot">
+          <button class="lhx-btn lhx-btn--s lhx-btn--ghost" type="button" data-close>取消</button>
+          <button class="lhx-btn lhx-btn--s" type="submit" id="lhxContactSave">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-contacts.js"></script>
+</body>
+</html>
