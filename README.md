@@ -85,12 +85,13 @@ npm start            # 启动服务，默认 http://localhost:3000
 
 ## 七、文档与截图
 
+- `24001010131-刘恒湘-项目报告.docx` / `.pdf`：三级项目报告（含全部截图）
 - `24001010131-刘恒湘-interface.md`：接口文档
 - `24001010131-刘恒湘-database.md`：数据库设计
 - `24001010131-刘恒湘-prompt.md`：AI 提示词记录
 - `24001010131-刘恒湘.sql`：建表与测试数据
-- `docs/screenshots/`：各页面运行截图
-- `docs/`：参考截图与项目报告素材
+- `docs/screenshots/`：19 张页面截图 + GitHub 仓库与提交记录截图
+- GitHub 仓库：<https://github.com/taro-wq/lhx0131-weixin>
 
 ## 八、说明
 
