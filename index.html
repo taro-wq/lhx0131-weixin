@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：会话列表与聊天窗口">
+  <title>微信 · 聊天</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="chat">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-side">
+        <div class="lhx-wx-side__top">
+          <label class="lhx-wx-search">
+            <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
+            <input type="search" id="wxConvSearch" placeholder="搜索" autocomplete="off">
+          </label>
+          <button class="lhx-wx-add" type="button" id="wxConvAdd" title="发起群聊">
+            <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-plus"></use></svg>
+          </button>
+        </div>
+        <div class="lhx-wx-list" id="wxConvList">
+          <div class="lhx-wx-empty">正在加载会话…</div>
+        </div>
+      </section>
+
+      <section class="lhx-wx-chat" id="wxChat">
+        <header class="lhx-wx-chat__head" id="wxChatHead"></header>
+        <div class="lhx-wx-chat__body" id="wxChatBody"></div>
+        <footer class="lhx-wx-composer">
+          <div class="lhx-wx-composer__box">
+            <textarea class="lhx-wx-composer__input" id="wxInput" placeholder=""></textarea>
+            <div class="lhx-wx-emoji-panel" id="wxEmojiPanel"></div>
+            <div class="lhx-wx-composer__bottom">
+              <div class="lhx-wx-composer__tools">
+                <button class="lhx-wx-tool" type="button" data-tool="emoji" title="表情"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-emoji"></use></svg></button>
+                <button class="lhx-wx-tool" type="button" data-tool="file" title="文件"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-folder"></use></svg></button>
+                <button class="lhx-wx-tool" type="button" data-tool="image" title="图片"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-image"></use></svg></button>
+                <button class="lhx-wx-tool" type="button" data-tool="shot" title="截图"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-scissors"></use></svg></button>
+                <button class="lhx-wx-tool" type="button" data-tool="voice" title="语音"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-mic"></use></svg></button>
+              </div>
+              <button class="lhx-wx-send" type="button" id="wxSend" title="按 Enter 发送，Shift + Enter 换行" disabled>发送</button>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-chat.js"></script>
+</body>
+</html>

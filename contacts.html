@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：通讯录列表">
+  <title>微信 · 通讯录</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="contacts" data-mode="preview">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-side">
+        <div class="lhx-wx-side__top">
+          <label class="lhx-wx-search">
+            <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
+            <input type="search" id="wxContactSearch" placeholder="搜索联系人" autocomplete="off">
+          </label>
+        </div>
+        <div class="lhx-wx-list" id="wxContactList">
+          <div class="lhx-wx-empty">正在加载通讯录…</div>
+        </div>
+      </section>
+
+      <section class="lhx-wx-panel" id="wxPanel">
+        <div class="lhx-wx-panel__head">
+          <div>
+            <h1>通讯录</h1>
+            <p>共 <b id="wxContactCount">0</b> 位联系人（含群聊）</p>
+          </div>
+          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="search.html">全局搜索</a>
+        </div>
+        <div id="wxContactPanel">
+          <div class="lhx-wx-empty">选择左侧联系人查看资料</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-contacts.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0c0e"/>
+      <stop offset="1" stop-color="#1a3a2c"/>
+    </linearGradient>
+    <linearGradient id="g4b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07c160"/>
+      <stop offset="1" stop-color="#07c160" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#g4)"/>
+  <g stroke="#07c160" stroke-opacity="0.45" stroke-width="1.5" fill="none">
+    <path d="M0 360 L120 320 L240 348 L360 280 L480 300 L600 220 L720 250 L800 200"/>
+  </g>
+  <path d="M0 360 L120 320 L240 348 L360 280 L480 300 L600 220 L720 250 L800 200 V480 H0 Z" fill="url(#g4b)" opacity="0.18"/>
+  <g fill="#ffffff" fill-opacity="0.85">
+    <circle cx="120" cy="320" r="5"/>
+    <circle cx="240" cy="348" r="5"/>
+    <circle cx="360" cy="280" r="5"/>
+    <circle cx="480" cy="300" r="5"/>
+    <circle cx="600" cy="220" r="5"/>
+    <circle cx="720" cy="250" r="5"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.1">
+    <rect x="80" y="80" width="180" height="60" rx="14"/>
+    <rect x="290" y="80" width="120" height="60" rx="14"/>
+    <rect x="440" y="80" width="240" height="60" rx="14"/>
+  </g>
+</svg>
