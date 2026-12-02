@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：朋友圈时间线">
+  <title>微信 · 朋友圈</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="moments" data-mode="list">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-moments">
+        <div class="lhx-wx-moments__cover">
+          <div class="lhx-wx-moments__me">
+            <span class="lhx-wx-moments__me-name" id="wxMomentsMeName">我</span>
+            <img id="wxMomentsMeAvatar" src="images/avatars/avatar-2.svg" alt="我的头像">
+          </div>
+        </div>
+        <div class="lhx-wx-moments__feed" id="wxMomentFeed">
+          <div class="lhx-wx-empty">正在加载朋友圈…</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-moments.js"></script>
+</body>
+</html>

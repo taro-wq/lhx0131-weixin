@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：我的收藏">
+  <title>微信 · 收藏</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="favorites">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-panel">
+        <div class="lhx-wx-panel__head">
+          <div>
+            <h1>收藏</h1>
+            <p>收藏的公众号文章，支持一键取消</p>
+          </div>
+          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="news.html">去看看公众号</a>
+        </div>
+        <div id="wxFavoriteList">
+          <div class="lhx-wx-empty">正在加载收藏…</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-favorites.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：朋友圈详情与评论（通过 id 参数打开）">
+  <title>微信 · 朋友圈详情</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="moments" data-mode="detail">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-panel">
+        <div class="lhx-wx-panel__head">
+          <div>
+            <h1>朋友圈详情</h1>
+            <p>查看完整内容、点赞与全部评论</p>
+          </div>
+          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="moments.html">返回朋友圈</a>
+        </div>
+        <div class="lhx-wx-detail-card" id="wxMomentFeed">
+          <div class="lhx-wx-empty">正在加载…</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-moments.js"></script>
+</body>
+</html>

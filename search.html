@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：全局搜索">
+  <title>微信 · 搜索</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="search">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-panel">
+        <div class="lhx-wx-panel__head">
+          <div>
+            <h1>搜索</h1>
+            <p>同时检索联系人、聊天记录与公众号文章</p>
+          </div>
+          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="index.html">返回聊天</a>
+        </div>
+
+        <div class="lhx-wx-search-wrap">
+          <label class="lhx-wx-search lhx-wx-search--lg">
+            <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
+            <input type="search" id="wxSearchInput" placeholder="搜索联系人、聊天记录、公众号文章" autocomplete="off">
+          </label>
+        </div>
+
+        <div id="wxSearchResults">
+          <div class="lhx-wx-empty">输入关键词开始搜索</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-search.js"></script>
+</body>
+</html>

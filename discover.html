@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：发现页">
+  <title>微信 · 发现</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="discover">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-panel">
+        <div class="lhx-wx-panel__head">
+          <div>
+            <h1>发现</h1>
+            <p>朋友圈、公众号、收藏与 AI 助手都在这里</p>
+          </div>
+        </div>
+
+        <div class="lhx-wx-discover">
+          <div class="lhx-wx-discover__group">
+            <a class="lhx-wx-discover__item" href="moments.html">
+              <span class="lhx-wx-discover__icon"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-compass"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>朋友圈</b><p>查看好友的最新动态与评论</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </a>
+            <a class="lhx-wx-discover__item" href="news.html">
+              <span class="lhx-wx-discover__icon lhx-wx-discover__icon--blue"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-read"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>公众号</b><p>微信生态更新日志与产品观察</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </a>
+            <a class="lhx-wx-discover__item" href="search.html">
+              <span class="lhx-wx-discover__icon lhx-wx-discover__icon--orange"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>搜一搜</b><p>同时检索联系人、聊天记录与文章</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </a>
+          </div>
+
+          <div class="lhx-wx-discover__group">
+            <a class="lhx-wx-discover__item" href="favorites.html">
+              <span class="lhx-wx-discover__icon lhx-wx-discover__icon--purple"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-collect"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>收藏</b><p>我收藏的公众号文章</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </a>
+            <a class="lhx-wx-discover__item" href="ai.html">
+              <span class="lhx-wx-discover__icon lhx-wx-discover__icon--red"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-spark"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>AI 助手</b><p>基于大模型接口的微信使用问答</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </a>
+            <a class="lhx-wx-discover__item" href="admin/dashboard.html">
+              <span class="lhx-wx-discover__icon lhx-wx-discover__icon--blue"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-dashboard"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>后台管理</b><p>文章、分类、用户、评论与联系人管理</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </a>
+          </div>
+
+          <div class="lhx-wx-discover__group">
+            <button class="lhx-wx-discover__item" type="button" data-demo="视频号">
+              <span class="lhx-wx-discover__icon lhx-wx-discover__icon--orange"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-video"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>视频号</b><p>短视频与直播（界面演示）</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </button>
+            <button class="lhx-wx-discover__item" type="button" data-demo="扫一扫">
+              <span class="lhx-wx-discover__icon"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-scan"></use></svg></span>
+              <span class="lhx-wx-discover__main"><b>扫一扫</b><p>扫码登录与二维码识别（界面演示）</p></span>
+              <span class="lhx-wx-discover__chevron"><svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-arrow-right"></use></svg></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-discover.js"></script>
+</body>
+</html>
