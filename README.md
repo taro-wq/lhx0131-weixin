@@ -90,7 +90,7 @@ npm start            # 启动服务，默认 http://localhost:3000
 - `24001010131-刘恒湘-database.md`：数据库设计
 - `24001010131-刘恒湘-prompt.md`：AI 提示词记录
 - `24001010131-刘恒湘.sql`：建表与测试数据
-- `docs/screenshots/`：19 张页面截图 + GitHub 仓库与提交记录截图
+- `docs/screenshots/`：25 张页面与佐证截图（含 GitHub 仓库、提交记录、接口返回）
 - GitHub 仓库：<https://github.com/taro-wq/lhx0131-weixin>
 
 ## 八、说明
