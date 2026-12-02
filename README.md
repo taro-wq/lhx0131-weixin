@@ -85,10 +85,10 @@ npm start            # 启动服务，默认 http://localhost:3000
 
 ## 七、文档与截图
 
-- `2026XXXXXX-刘恒湘-interface.md`：接口文档
-- `2026XXXXXX-刘恒湘-database.md`：数据库设计
-- `2026XXXXXX-刘恒湘-prompt.md`：AI 提示词记录
-- `2026XXXXXX-刘恒湘.sql`：建表与测试数据
+- `24001010131-刘恒湘-interface.md`：接口文档
+- `24001010131-刘恒湘-database.md`：数据库设计
+- `24001010131-刘恒湘-prompt.md`：AI 提示词记录
+- `24001010131-刘恒湘.sql`：建表与测试数据
 - `docs/screenshots/`：各页面运行截图
 - `docs/`：参考截图与项目报告素材
 

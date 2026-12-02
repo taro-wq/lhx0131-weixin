@@ -9,7 +9,7 @@
 | --- | --- |
 | 课程 | 高级网页设计I（三级项目） |
 | 选题 | 微信（桌面客户端界面模仿 + 微信生态资讯） |
-| 姓名 / 学号 | 刘恒湘 / 2026XXXXXX |
+| 姓名 / 学号 | 刘恒湘 / 24001010131 |
 | 前端 | 原生 HTML5 + CSS3 + JavaScript（ES6+），PC 端 |
 | 后端 | Node.js + Express（路径 A：真实后端 + SQLite 真实数据库） |
 | 允许库 | 仅 ECharts（本地文件），禁止 Vue/React/jQuery/Bootstrap/UI 框架/CDN |
