@@ -4,9 +4,21 @@
  * 说明：Express 服务入口（静态资源 + RESTful 接口 + 统一错误处理）
  */
 const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const { lhxInitSchema, lhxCount, LHX_DB_PATH } = require('./db');
 const { lhxFail } = require('./utils/response');
+
+// 读取 backend/.env（无第三方依赖），供大模型接口等配置使用
+const LHX_ENV_FILE = path.join(__dirname, '.env');
+if (fs.existsSync(LHX_ENV_FILE)) {
+  fs.readFileSync(LHX_ENV_FILE, 'utf8').split(/\r?\n/).forEach((line) => {
+    const matched = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (matched && process.env[matched[1]] === undefined) {
+      process.env[matched[1]] = matched[2].trim().replace(/^["']|["']$/g, '');
+    }
+  });
+}
 
 const lhxApp = express();
 const LHX_ROOT = path.join(__dirname, '..');
