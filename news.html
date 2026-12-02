@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：公众号文章列表">
+  <title>微信 · 公众号</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="discover">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-panel">
+        <div class="lhx-wx-panel__head">
+          <div>
+            <h1>公众号</h1>
+            <p>微信生态的更新日志、产品动态与使用技巧</p>
+          </div>
+          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="index.html">返回聊天</a>
+        </div>
+
+        <div class="lhx-wx-tabs" id="wxNewsTabs"></div>
+        <div id="wxNewsList">
+          <div class="lhx-wx-empty">正在加载文章…</div>
+        </div>
+        <div style="text-align:center;padding:18px 0 8px">
+          <button class="lhx-wx-btn lhx-wx-btn--line lhx-wx-btn--s lhx-wx-hidden" type="button" id="wxNewsMore">加载更多</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/news.js"></script>
+</body>
+</html>

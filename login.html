@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：登录">
+  <title>微信 · 登录</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx-auth-page">
+  <main class="lhx-wx-auth">
+    <div class="lhx-wx-auth__card">
+      <aside class="lhx-wx-auth__brand">
+        <div>
+          <div class="lhx-wx-auth__logo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-chat"></use></svg>
+            微信
+          </div>
+          <h2>桌面客户端<br>模仿与制作</h2>
+          <p>《高级网页设计I》三级项目，使用原生 HTML5 + CSS3 + JavaScript 还原微信 Windows 客户端的三栏界面。</p>
+          <ul>
+            <li>会话列表与聊天窗口</li>
+            <li>通讯录、朋友圈与搜索</li>
+            <li>Express + SQLite 真实数据</li>
+          </ul>
+        </div>
+        <div class="lhx-wx-auth__foot">刘恒湘 · 2026XXXXXX · 2026</div>
+      </aside>
+
+      <div class="lhx-wx-auth__form">
+        <div class="lhx-wx-auth__tabs">
+          <button class="lhx-wx-auth__tab is-active" type="button" data-tab="qr">扫码登录</button>
+          <button class="lhx-wx-auth__tab" type="button" data-tab="account">账号登录</button>
+        </div>
+
+        <div class="lhx-wx-qr" id="wxQrPanel">
+          <div class="lhx-wx-qr__box"><img src="images/qr-download.png" alt="登录二维码"></div>
+          <b>扫码登录（界面演示）</b>
+          <p>演示项目未接入真实扫码通道<br>请切换到「账号登录」，使用 demo / lhx123456 体验</p>
+        </div>
+
+        <form id="wxLoginForm" class="lhx-wx-hidden" novalidate>
+          <div class="lhx-wx-field">
+            <label for="wxLoginUser">用户名</label>
+            <input class="lhx-wx-input" id="wxLoginUser" type="text" placeholder="请输入用户名" autocomplete="username">
+          </div>
+          <div class="lhx-wx-field">
+            <label for="wxLoginPassword">密码</label>
+            <input class="lhx-wx-input" id="wxLoginPassword" type="password" placeholder="请输入密码" autocomplete="current-password">
+          </div>
+          <div class="lhx-wx-field">
+            <label for="wxLoginCaptcha">图形验证码</label>
+            <div class="lhx-wx-auth__captcha">
+              <input class="lhx-wx-input" id="wxLoginCaptcha" type="text" maxlength="4" placeholder="4 位验证码" autocomplete="off">
+              <button type="button" id="wxCaptchaBox" title="点击刷新验证码"></button>
+            </div>
+          </div>
+          <button class="lhx-wx-btn lhx-wx-auth__submit" type="submit" id="wxLoginSubmit">登录</button>
+        </form>
+
+        <div class="lhx-wx-auth__hint">
+          还没有账号？<a href="register.html">立即注册</a><br>
+          演示账号 demo / lhx123456　管理员 admin / lhx123456
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat-login.js"></script>
+</body>
+</html>

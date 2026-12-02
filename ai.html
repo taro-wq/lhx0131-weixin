@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="微信桌面客户端模仿：AI 助手（大模型对话）">
+  <title>微信 · AI 助手</title>
+  <link rel="icon" href="images/icons/favicon.svg">
+  <link rel="stylesheet" href="css/liuhengxiang.css">
+  <link rel="stylesheet" href="css/wechat.css">
+</head>
+<body class="lhx-wx" data-app="wechat" data-page="discover">
+  <div class="lhx-wx-app">
+    <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
+    <div class="lhx-wx-body">
+      <aside class="lhx-wx-rail" id="wxRail"></aside>
+
+      <section class="lhx-wx-ai">
+        <header class="lhx-wx-ai__head">
+          <img src="images/avatars/avatar-8.svg" alt="AI 助手">
+          <div>
+            <b>AI 助手</b><br>
+            <span id="wxAiMode">正在检测模型状态…</span>
+          </div>
+          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="index.html" style="margin-left:auto">返回聊天</a>
+        </header>
+
+        <div class="lhx-wx-ai__body" id="wxAiBody"></div>
+
+        <footer class="lhx-wx-composer">
+          <div class="lhx-wx-composer__box">
+            <textarea class="lhx-wx-composer__input" id="wxAiInput" placeholder="问我微信的版本更新、账号安全、聊天记录迁移…"></textarea>
+            <div class="lhx-wx-composer__bottom">
+              <span class="lhx-wx-composer__hint">Enter 发送，Shift + Enter 换行</span>
+              <button class="lhx-wx-send" type="button" id="wxAiSend" disabled>发送</button>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/wechat.js"></script>
+  <script src="js/wechat-ai.js"></script>
+</body>
+</html>
