@@ -223,6 +223,27 @@
     });
     $('wxConvAdd').addEventListener('click', () => LHX.toast('发起群聊 / 添加朋友为界面演示功能'));
 
+    const searchPanel = $('wxSearchPanel');
+    const searchInput = $('wxConvSearch');
+    if (searchPanel) {
+      searchInput.addEventListener('focus', () => searchPanel.classList.add('is-open'));
+      searchInput.addEventListener('blur', () => setTimeout(() => searchPanel.classList.remove('is-open'), 160));
+      searchPanel.addEventListener('mousedown', (event) => event.preventDefault());
+      const goSearch = () => {
+        const keyword = searchInput.value.trim();
+        if (keyword) location.href = `search.html?kw=${encodeURIComponent(keyword)}`;
+      };
+      searchPanel.querySelector('[data-search-net]').addEventListener('click', goSearch);
+      searchPanel.querySelectorAll('[data-recent]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          searchInput.value = btn.dataset.recent;
+          goSearch();
+        });
+      });
+      const mic = $('wxSearchMic');
+      if (mic) mic.addEventListener('click', (event) => { event.preventDefault(); LHX.toast('语音搜索为界面演示功能'); });
+    }
+
     const input = $('wxInput');
     const sendBtn = $('wxSend');
     input.addEventListener('input', () => { sendBtn.disabled = !input.value.trim(); });

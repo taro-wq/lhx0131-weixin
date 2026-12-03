@@ -9,33 +9,55 @@
   <link rel="stylesheet" href="css/liuhengxiang.css">
   <link rel="stylesheet" href="css/wechat.css">
 </head>
-<body class="lhx-wx" data-app="wechat" data-page="search">
-  <div class="lhx-wx-app">
+<body class="lhx-wx lhx-wx-sou-page" data-app="wechat" data-page="search">
+  <div class="lhx-wx-app lhx-wx-app--sou">
     <div class="lhx-wx-titlebar" id="wxTitlebar"></div>
-    <div class="lhx-wx-body">
-      <aside class="lhx-wx-rail" id="wxRail"></aside>
+    <main class="lhx-sou">
+      <header class="lhx-sou__top">
+        <a class="lhx-sou__brand" href="index.html">
+          <span class="lhx-sou__mark">搜</span>
+          <span class="lhx-sou__brand-text">搜一搜</span>
+        </a>
+        <a class="lhx-sou__back" href="index.html">返回聊天</a>
+      </header>
 
-      <section class="lhx-wx-panel">
-        <div class="lhx-wx-panel__head">
-          <div>
-            <h1>搜索</h1>
-            <p>同时检索联系人、聊天记录与公众号文章</p>
-          </div>
-          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="index.html">返回聊天</a>
-        </div>
+      <div class="lhx-sou__center">
+        <div class="lhx-sou__bigmark">搜</div>
+        <h1 class="lhx-sou__title">搜一搜</h1>
 
-        <div class="lhx-wx-search-wrap">
-          <label class="lhx-wx-search lhx-wx-search--lg">
+        <form class="lhx-sou__form" id="wxSearchForm">
+          <label class="lhx-sou__field">
             <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
-            <input type="search" id="wxSearchInput" placeholder="搜索联系人、聊天记录、公众号文章" autocomplete="off">
+            <input type="search" id="wxSearchInput" placeholder="搜索" autocomplete="off">
           </label>
+          <button class="lhx-sou__submit" type="submit">搜索</button>
+        </form>
+
+        <nav class="lhx-sou__tabs">
+          <button class="is-active" type="button">全部</button>
+          <button type="button">视频号</button>
+          <button type="button">文章</button>
+          <button type="button">表情</button>
+          <button type="button">公众号</button>
+          <button type="button">小程序</button>
+          <button type="button">朋友圈</button>
+        </nav>
+
+        <div class="lhx-sou__trend" id="wxSearchTrend">
+          <div class="lhx-sou__trend-title">搜索发现</div>
+          <div class="lhx-sou__trend-grid">
+            <a href="search.html?kw=%E5%BE%AE%E4%BF%A1%E6%9B%B4%E6%96%B0">微信 4.2.1 更新</a>
+            <a href="search.html?kw=%E4%B8%9C%E8%BD%AF">东软校园招聘</a>
+            <a href="search.html?kw=%E5%A4%A7%E8%BF%9E%E7%A7%8B%E6%97%A5">大连秋日拍照</a>
+            <a href="search.html?kw=%E4%BA%BA%E7%B1%BB%E7%AE%80%E5%8F%B2">《人类简史》读书笔记</a>
+            <a href="search.html?kw=%E5%BE%AE%E4%BF%A1%E6%96%87%E7%AB%A0">微信公众号排版</a>
+            <a href="search.html?kw=%E5%9B%BE%E4%B9%A6%E9%A6%86">图书馆开放时间</a>
+          </div>
         </div>
 
-        <div id="wxSearchResults">
-          <div class="lhx-wx-empty">输入关键词开始搜索</div>
-        </div>
-      </section>
-    </div>
+        <div id="wxSearchResults" class="lhx-sou__results"></div>
+      </div>
+    </main>
   </div>
 
   <script src="js/common.js"></script>

@@ -20,10 +20,28 @@
           <label class="lhx-wx-search">
             <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
             <input type="search" id="wxConvSearch" placeholder="搜索" autocomplete="off">
+            <button class="lhx-wx-search__mic" type="button" id="wxSearchMic" title="语音搜索">
+              <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-mic"></use></svg>
+            </button>
           </label>
           <button class="lhx-wx-add" type="button" id="wxConvAdd" title="发起群聊">
             <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-plus"></use></svg>
           </button>
+          <div class="lhx-wx-search-panel" id="wxSearchPanel">
+            <button class="lhx-wx-search-panel__net" type="button" data-search-net>
+              <span class="lhx-wx-search-panel__net-icon">
+                <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
+              </span>
+              <span class="lhx-wx-search-panel__net-text">
+                <b>搜索网络结果</b>
+                <small>文章、公众号、视频号等</small>
+              </span>
+              <span class="lhx-wx-search-panel__arrow">›</span>
+            </button>
+            <div class="lhx-wx-search-panel__label">最近在搜</div>
+            <button class="lhx-wx-search-panel__recent" type="button" data-recent="雨课堂小程序">雨课堂小程序</button>
+            <button class="lhx-wx-search-panel__recent" type="button" data-recent="微信 4.2.1 更新">微信 4.2.1 更新</button>
+          </div>
         </div>
         <div class="lhx-wx-list" id="wxConvList">
           <div class="lhx-wx-empty">正在加载会话…</div>

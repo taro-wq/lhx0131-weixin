@@ -16,7 +16,6 @@
     { key: 'contacts', label: '通讯录', icon: 'contacts', href: 'contacts.html' },
     { key: 'favorites', label: '收藏', icon: 'collect', href: 'favorites.html' },
     { key: 'moments', label: '朋友圈', icon: 'compass', href: 'moments.html' },
-    { key: 'discover', label: '发现', icon: 'moments', href: 'discover.html' },
   ];
 
   const EMOJIS = [
@@ -44,13 +43,44 @@
     return { nickname: '演示用户', avatar: 'images/avatars/avatar-2.svg' };
   }
 
+  function showProfileCard() {
+    if (document.getElementById('wxProfileMask')) return;
+    const user = currentUser();
+    const mask = document.createElement('div');
+    mask.id = 'wxProfileMask';
+    mask.className = 'lhx-wx-profile-mask';
+    mask.innerHTML = `
+      <div class="lhx-wx-profile-card">
+        <button class="lhx-wx-profile-card__close" type="button" data-profile-close title="关闭">×</button>
+        <img class="lhx-wx-profile-card__avatar" src="${LHX.asset(user.avatar || 'images/avatars/avatar-2.svg')}" alt="">
+        <h3>${esc(user.nickname || '演示用户')}</h3>
+        <p class="lhx-wx-profile-card__meta">微信号：${esc(user.username || 'demo_lhx')}</p>
+        <p class="lhx-wx-profile-card__meta">地区：辽宁 大连</p>
+        <div class="lhx-wx-profile-card__qr"><img src="${LHX.asset('images/qr-download.png')}" alt="二维码"></div>
+        <p class="lhx-wx-profile-card__tip">扫一扫上面的二维码图案，加我为朋友</p>
+        <div class="lhx-wx-profile-card__actions">
+          <a href="moments.html">朋友圈</a>
+          <a href="favorites.html">我的收藏</a>
+          <a href="news.html">公众号</a>
+        </div>
+      </div>`;
+    document.body.appendChild(mask);
+    requestAnimationFrame(() => mask.classList.add('is-open'));
+    mask.addEventListener('click', (event) => {
+      if (event.target === mask || event.target.closest('[data-profile-close]')) {
+        mask.classList.remove('is-open');
+        setTimeout(() => mask.remove(), 180);
+      }
+    });
+  }
+
   function railHtml(active) {
     const user = currentUser();
     return `
-      <a class="lhx-wx-rail__avatar" href="profile.html" title="${esc(user.nickname)}">
+      <button class="lhx-wx-rail__avatar" type="button" id="wxRailAvatar" title="${esc(user.nickname)}">
         <img src="${LHX.asset(user.avatar || 'images/avatars/avatar-2.svg')}" alt="我的头像">
         <span class="lhx-wx-rail__badge lhx-wx-hidden" id="wxRailUnread"></span>
-      </a>
+      </button>
       ${NAV_ITEMS.map((item) => `
         <a class="lhx-wx-rail__btn${item.key === active ? ' is-active' : ''}" href="${item.href}" data-nav="${item.key}" title="${item.label}">
           ${icon(item.icon)}
@@ -98,6 +128,9 @@
 
     const phone = document.getElementById('wxRailPhone');
     if (phone) phone.addEventListener('click', () => LHX.toast('手机互传为界面演示功能'));
+
+    const avatar = document.getElementById('wxRailAvatar');
+    if (avatar) avatar.addEventListener('click', showProfileCard);
 
     document.querySelectorAll('[data-win]').forEach((btn) => {
       btn.addEventListener('click', () => {

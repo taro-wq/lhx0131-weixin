@@ -1,5 +1,5 @@
 /**
- * 姓名：刘恒湘    学号：24001010131    时间：2026-11-30
+ * 姓名：刘恒湘    学号：24001010131    时间：2026-12-03
  * 文件：backend/seed.js
  * 说明：初始化数据库并写入测试数据
  *       （4 个分类、6 个用户、20 篇公众号文章、15 个联系人、10 个会话、
@@ -9,7 +9,7 @@
 const { lhxDb, lhxInitSchema } = require('./db');
 const { lhxHashPassword } = require('./utils/auth');
 
-const lhxNow = '2026-11-30 09:00:00';
+const lhxNow = '2026-12-03 09:00:00';
 const lhxForce = process.argv.includes('--force');
 
 lhxInitSchema();
@@ -61,7 +61,7 @@ const lhxUsers = [
   { username: 'xiaolin', nickname: '小林同学', email: 'xiaolin@lhx-weixin.cn', avatar: 'images/avatars/avatar-3.svg', role: 'user', createdAt: '2026-11-21 10:05:00' },
   { username: 'azhe', nickname: '阿哲', email: 'azhe@lhx-weixin.cn', avatar: 'images/avatars/avatar-4.svg', role: 'user', createdAt: '2026-11-25 16:40:00' },
   { username: 'anran', nickname: '安然', email: 'anran@lhx-weixin.cn', avatar: 'images/avatars/avatar-5.svg', role: 'user', createdAt: '2026-11-27 11:30:00' },
-  { username: 'muzi', nickname: '木子', email: 'muzi@lhx-weixin.cn', avatar: 'images/avatars/avatar-3.svg', role: 'user', createdAt: '2026-11-30 08:55:00' },
+  { username: 'muzi', nickname: '木子', email: 'muzi@lhx-weixin.cn', avatar: 'images/avatars/avatar-3.svg', role: 'user', createdAt: '2026-12-03 08:55:00' },
 ];
 
 const lhxInsertUser = lhxDb.prepare(
@@ -344,7 +344,7 @@ const lhxArticles = [
     summary: '从聊天附件到小程序缓存，系统性地释放手机空间，避免误删重要记录。',
     cover: 'images/covers/cover-4.svg',
     author: '效率指南',
-    createdAt: '2026-11-29 09:10:00',
+    createdAt: '2026-12-02 09:10:00',
     views: 17640,
     likes: 472,
     content: [
@@ -458,8 +458,8 @@ const lhxComments = [
   { articleId: 7, userId: 3, content: '多场景分发对商家来说是个好消息，重点还是内容质量。', createdAt: '2026-11-25 17:10:00' },
   { articleId: 11, userId: 4, content: '写得很清楚，三个阶段划分很有启发。', createdAt: '2026-11-26 10:30:00' },
   { articleId: 11, userId: 5, content: '「入口稀缺 + 能力开放」这个总结到位。', createdAt: '2026-11-26 12:00:00' },
-  { articleId: 16, userId: 2, content: '按占用排序这招立竿见影，清了 6 个 G。', createdAt: '2026-11-29 10:20:00' },
-  { articleId: 16, userId: 6, content: '小程序缓存确实容易被忽略，感谢提醒。', createdAt: '2026-11-29 11:45:00' },
+  { articleId: 16, userId: 2, content: '按占用排序这招立竿见影，清了 6 个 G。', createdAt: '2026-12-02 10:20:00' },
+  { articleId: 16, userId: 6, content: '小程序缓存确实容易被忽略，感谢提醒。', createdAt: '2026-12-02 11:45:00' },
   { articleId: 17, userId: 3, content: '换机前看到这篇，按顺序操作很顺利。', createdAt: '2026-11-28 16:30:00' },
   { articleId: 19, userId: 4, content: '登录设备管理这一项很多人没注意，建议都检查一下。', createdAt: '2026-11-10 18:20:00' },
   { articleId: 19, userId: 5, content: '已经按清单逐项确认过了，安心不少。', createdAt: '2026-11-11 09:05:00' },
@@ -499,6 +499,13 @@ const lhxContacts = [
   { id: 13, wechatId: 'wangxiaoyu_w', nickname: '王小雨', remark: null, avatar: 'images/avatars/avatar-11.svg', kind: 'person', members: 0, region: '山东 青岛', signature: '认真生活，认真写代码。', phone: null, email: 'wangxiaoyu@lhx-weixin.cn', tags: '同学,项目', letter: 'W', starred: 0 },
   { id: 14, wechatId: 'chengong_dev', nickname: '陈工', remark: '陈工', avatar: 'images/avatars/avatar-12.svg', kind: 'person', members: 0, region: '北京 海淀', signature: '先把接口文档写清楚。', phone: '136 0013 6000', email: 'chengong@lhx-weixin.cn', tags: '项目,前端', letter: 'C', starred: 0 },
   { id: 15, wechatId: 'mama_family', nickname: '妈妈', remark: '妈妈', avatar: 'images/avatars/avatar-13.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '好好吃饭，早点睡觉。', phone: '135 0013 5000', email: null, tags: '家人', letter: 'M', starred: 1 },
+  { id: 16, wechatId: 'teacher_wang', nickname: '王老师', remark: '王老师', avatar: 'images/avatars/avatar-1.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '认真做事，踏实做人。', phone: null, email: 'wang@lhx-weixin.cn', tags: '老师', letter: 'W', starred: 1 },
+  { id: 17, wechatId: 'li_student', nickname: '李同学', remark: '李同学', avatar: 'images/avatars/avatar-2.svg', kind: 'person', members: 0, region: '辽宁 沈阳', signature: '图书馆常驻选手。', phone: null, email: null, tags: '同学', letter: 'L', starred: 0 },
+  { id: 18, wechatId: 'zhou_pm', nickname: '周产品', remark: '周产品', avatar: 'images/avatars/avatar-3.svg', kind: 'person', members: 0, region: '北京 朝阳', signature: '需求先对齐，再动手。', phone: '133 0013 3000', email: 'zhou@lhx-weixin.cn', tags: '工作,产品', letter: 'Z', starred: 0 },
+  { id: 19, wechatId: 'cousin_ge', nickname: '表哥', remark: '表哥', avatar: 'images/avatars/avatar-4.svg', kind: 'person', members: 0, region: '山东 济南', signature: '常回家看看。', phone: '132 0013 2000', email: null, tags: '家人', letter: 'B', starred: 0 },
+  { id: 20, wechatId: 'courier_dl', nickname: '快递小哥', remark: '快递小哥', avatar: 'images/avatars/avatar-5.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '您的快递正在派送中。', phone: '131 0013 1000', email: null, tags: null, letter: 'K', starred: 0 },
+  { id: 21, wechatId: 'photo_club', nickname: '摄影交流群', remark: null, avatar: 'images/avatars/group-2.svg', kind: 'group', members: 128, region: null, signature: null, phone: null, email: null, tags: '摄影', letter: 'S', starred: 0 },
+  { id: 22, wechatId: 'reading_club', nickname: '读书会群', remark: null, avatar: 'images/avatars/group-3.svg', kind: 'group', members: 56, region: null, signature: null, phone: null, email: null, tags: '读书', letter: 'D', starred: 0 },
 ];
 
 const lhxInsertContact = lhxDb.prepare(`
@@ -516,16 +523,23 @@ lhxContacts.forEach((item) => {
 
 // ---------- 7. 会话 ----------
 const lhxConversations = [
-  { id: 1, contactId: 1, last: '我现在腰开始疼了', time: '2026-11-30 14:28:00', unread: 0, pinned: 0, muted: 0 },
-  { id: 2, contactId: 2, last: '李思远：好的老师', time: '2026-11-30 14:14:00', unread: 3, pinned: 0, muted: 0 },
-  { id: 3, contactId: 3, last: '[2条] 微信 4.2.1 for Windows 全新发布', time: '2026-11-30 14:03:00', unread: 1, pinned: 0, muted: 0 },
-  { id: 4, contactId: 4, last: '王小雨：那我负责接口和数据库。', time: '2026-11-30 12:38:00', unread: 1, pinned: 0, muted: 1 },
-  { id: 5, contactId: 5, last: '李思远：我差 0.5 分，下午去问下辅导员。', time: '2026-11-30 12:30:00', unread: 0, pinned: 0, muted: 0 },
-  { id: 6, contactId: 6, last: '中国移动：您本月流量已使用 80%', time: '2026-11-30 11:28:00', unread: 0, pinned: 0, muted: 0 },
-  { id: 7, contactId: 7, last: '已支付 ¥10.80', time: '2026-11-30 11:28:00', unread: 0, pinned: 0, muted: 0 },
-  { id: 8, contactId: 8, last: '[聊天记录]', time: '2026-11-30 10:14:00', unread: 0, pinned: 1, muted: 0 },
-  { id: 9, contactId: 9, last: '晚安啦', time: '2026-11-29 21:34:00', unread: 0, pinned: 0, muted: 0 },
-  { id: 10, contactId: 10, last: '好的，谢谢', time: '2026-11-30 09:45:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 1, contactId: 1, last: '我现在腰开始疼了', time: '2026-12-03 14:28:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 2, contactId: 2, last: '李思远：好的老师', time: '2026-12-03 14:14:00', unread: 3, pinned: 0, muted: 0 },
+  { id: 3, contactId: 3, last: '[2条] 微信 4.2.1 for Windows 全新发布', time: '2026-12-03 14:03:00', unread: 1, pinned: 0, muted: 0 },
+  { id: 4, contactId: 4, last: '王小雨：那我负责接口和数据库。', time: '2026-12-03 12:38:00', unread: 1, pinned: 0, muted: 1 },
+  { id: 5, contactId: 5, last: '李思远：我差 0.5 分，下午去问下辅导员。', time: '2026-12-03 12:30:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 6, contactId: 6, last: '中国移动：您本月流量已使用 80%', time: '2026-12-03 11:28:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 7, contactId: 7, last: '已支付 ¥10.80', time: '2026-12-03 11:28:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 8, contactId: 8, last: '[聊天记录]', time: '2026-12-03 10:14:00', unread: 0, pinned: 1, muted: 0 },
+  { id: 9, contactId: 9, last: '晚安啦', time: '2026-12-02 21:34:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 10, contactId: 10, last: '好的，谢谢', time: '2026-12-03 09:45:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 11, contactId: 16, last: '王老师：第三章的案例分析再补两个', time: '2026-12-03 09:20:00', unread: 1, pinned: 0, muted: 0 },
+  { id: 12, contactId: 17, last: '李同学：可以，三点左右', time: '2026-12-03 10:30:00', unread: 2, pinned: 0, muted: 0 },
+  { id: 13, contactId: 18, last: '我：收到，我下午看', time: '2026-12-03 11:08:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 14, contactId: 19, last: '我：回，周六上午到', time: '2026-12-03 12:20:00', unread: 1, pinned: 0, muted: 0 },
+  { id: 15, contactId: 20, last: '快递小哥：您的快递已放至菜鸟驿站', time: '2026-12-03 13:02:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 16, contactId: 21, last: '阿哲：下次一起去拍', time: '2026-12-03 13:45:00', unread: 5, pinned: 0, muted: 1 },
+  { id: 17, contactId: 22, last: '小林：周六晚八点线上讨论', time: '2026-12-03 14:07:00', unread: 0, pinned: 0, muted: 0 },
 ];
 
 const lhxInsertConversation = lhxDb.prepare(`
@@ -539,65 +553,96 @@ lhxConversations.forEach((item) => {
 // ---------- 8. 聊天消息 ----------
 const lhxMessages = [
   // 咕咪
-  { conv: 1, sender: 'other', type: 'text', content: '在吗？刚看到你发的朋友圈，那张后山的照片拍得真好看', time: '2026-11-30 13:58:00' },
-  { conv: 1, sender: 'me', type: 'text', content: '哈哈谢谢，下午光线刚好', time: '2026-11-30 14:01:00' },
-  { conv: 1, sender: 'other', type: 'text', content: '下次去记得叫上我，我最近也想出去走走', time: '2026-11-30 14:03:00' },
-  { conv: 1, sender: 'me', type: 'image', content: 'images/moments/m-1.svg', extra: { w: 4, h: 3 }, time: '2026-11-30 14:05:00' },
-  { conv: 1, sender: 'other', type: 'text', content: '这个角度的色彩绝了', time: '2026-11-30 14:06:00' },
-  { conv: 1, sender: 'other', type: 'image', content: 'images/moments/m-2.svg', extra: { w: 4, h: 3 }, time: '2026-11-30 14:12:00' },
-  { conv: 1, sender: 'me', type: 'text', content: '你这张是在星海拍的吧', time: '2026-11-30 14:15:00' },
-  { conv: 1, sender: 'other', type: 'text', content: '对，傍晚六点多，人特别少', time: '2026-11-30 14:16:00' },
-  { conv: 1, sender: 'me', type: 'sticker', content: 'images/moments/sticker-1.svg', extra: { w: 1, h: 1 }, time: '2026-11-30 14:20:00' },
-  { conv: 1, sender: 'me', type: 'text', content: '我现在腰开始疼了', time: '2026-11-30 14:28:00' },
+  { conv: 1, sender: 'other', type: 'text', content: '在吗？刚看到你发的朋友圈，那张后山的照片拍得真好看', time: '2026-12-03 13:58:00' },
+  { conv: 1, sender: 'me', type: 'text', content: '哈哈谢谢，下午光线刚好', time: '2026-12-03 14:01:00' },
+  { conv: 1, sender: 'other', type: 'text', content: '下次去记得叫上我，我最近也想出去走走', time: '2026-12-03 14:03:00' },
+  { conv: 1, sender: 'me', type: 'image', content: 'images/moments/m-1.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 14:05:00' },
+  { conv: 1, sender: 'other', type: 'text', content: '这个角度的色彩绝了', time: '2026-12-03 14:06:00' },
+  { conv: 1, sender: 'other', type: 'image', content: 'images/moments/m-2.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 14:12:00' },
+  { conv: 1, sender: 'me', type: 'text', content: '你这张是在星海拍的吧', time: '2026-12-03 14:15:00' },
+  { conv: 1, sender: 'other', type: 'text', content: '对，傍晚六点多，人特别少', time: '2026-12-03 14:16:00' },
+  { conv: 1, sender: 'me', type: 'sticker', content: 'images/moments/sticker-1.svg', extra: { w: 1, h: 1 }, time: '2026-12-03 14:20:00' },
+  { conv: 1, sender: 'me', type: 'text', content: '我现在腰开始疼了', time: '2026-12-03 14:28:00' },
 
   // 大东软互助交流群
-  { conv: 2, sender: 'other', name: '辅导员-李老师', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '各位同学，本周五前把课程设计初稿交到学习通，注意格式统一。', time: '2026-11-30 13:36:00' },
-  { conv: 2, sender: 'other', name: '陈工', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '收到', time: '2026-11-30 13:38:00' },
-  { conv: 2, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-11.svg', type: 'text', content: '请问初稿需要包含数据库设计吗？', time: '2026-11-30 13:52:00' },
-  { conv: 2, sender: 'other', name: '辅导员-李老师', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '需要，E-R 图和建表语句一并放进去。', time: '2026-11-30 13:55:00' },
-  { conv: 2, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-10.svg', type: 'text', content: '好的老师', time: '2026-11-30 14:14:00' },
+  { conv: 2, sender: 'other', name: '辅导员-李老师', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '各位同学，本周五前把课程设计初稿交到学习通，注意格式统一。', time: '2026-12-03 13:36:00' },
+  { conv: 2, sender: 'other', name: '陈工', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '收到', time: '2026-12-03 13:38:00' },
+  { conv: 2, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-11.svg', type: 'text', content: '请问初稿需要包含数据库设计吗？', time: '2026-12-03 13:52:00' },
+  { conv: 2, sender: 'other', name: '辅导员-李老师', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '需要，E-R 图和建表语句一并放进去。', time: '2026-12-03 13:55:00' },
+  { conv: 2, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-10.svg', type: 'text', content: '好的老师', time: '2026-12-03 14:14:00' },
 
   // 公众号
-  { conv: 3, sender: 'other', type: 'text', content: '你关注的公众号更新了 2 篇文章', time: '2026-11-30 14:00:00' },
-  { conv: 3, sender: 'other', type: 'link', content: '微信 4.2.1 for Windows 全新发布', extra: { articleId: 1, title: '微信 4.2.1 for Windows 全新发布', summary: '本次更新优化了聊天记录检索速度，新增截图快捷编辑入口。', cover: 'images/covers/cover-1.svg' }, time: '2026-11-30 14:03:00' },
-  { conv: 3, sender: 'other', type: 'link', content: '五个被忽略的微信存储清理技巧', extra: { articleId: 16, title: '五个被忽略的微信存储清理技巧', summary: '从聊天附件到小程序缓存，系统性地释放手机空间。', cover: 'images/covers/cover-4.svg' }, time: '2026-11-30 14:03:00' },
+  { conv: 3, sender: 'other', type: 'text', content: '你关注的公众号更新了 2 篇文章', time: '2026-12-03 14:00:00' },
+  { conv: 3, sender: 'other', type: 'link', content: '微信 4.2.1 for Windows 全新发布', extra: { articleId: 1, title: '微信 4.2.1 for Windows 全新发布', summary: '本次更新优化了聊天记录检索速度，新增截图快捷编辑入口。', cover: 'images/covers/cover-1.svg' }, time: '2026-12-03 14:03:00' },
+  { conv: 3, sender: 'other', type: 'link', content: '五个被忽略的微信存储清理技巧', extra: { articleId: 16, title: '五个被忽略的微信存储清理技巧', summary: '从聊天附件到小程序缓存，系统性地释放手机空间。', cover: 'images/covers/cover-4.svg' }, time: '2026-12-03 14:03:00' },
 
   // 东软代课群
-  { conv: 4, sender: 'other', name: '班长 umko', avatar: 'images/avatars/avatar-8.svg', type: 'text', content: '期末大作业的分组名单我发群里了，大家看一下有没有遗漏。', time: '2026-11-30 12:20:00' },
-  { conv: 4, sender: 'other', name: '陈工', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '我们组三个人，选题是校园二手交易小程序。', time: '2026-11-30 12:26:00' },
-  { conv: 4, sender: 'me', type: 'text', content: '可以，我做前端。', time: '2026-11-30 12:30:00' },
-  { conv: 4, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-11.svg', type: 'text', content: '那我负责接口和数据库。', time: '2026-11-30 12:38:00' },
+  { conv: 4, sender: 'other', name: '班长 umko', avatar: 'images/avatars/avatar-8.svg', type: 'text', content: '期末大作业的分组名单我发群里了，大家看一下有没有遗漏。', time: '2026-12-03 12:20:00' },
+  { conv: 4, sender: 'other', name: '陈工', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '我们组三个人，选题是校园二手交易小程序。', time: '2026-12-03 12:26:00' },
+  { conv: 4, sender: 'me', type: 'text', content: '可以，我做前端。', time: '2026-12-03 12:30:00' },
+  { conv: 4, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-11.svg', type: 'text', content: '那我负责接口和数据库。', time: '2026-12-03 12:38:00' },
 
   // 计算机24001聊天群
-  { conv: 5, sender: 'other', name: '葛聪慧', avatar: 'images/avatars/avatar-6.svg', type: 'text', content: '素质学分没够的同学记得去补，截止到这周五。', time: '2026-11-30 10:28:00' },
-  { conv: 5, sender: 'other', name: '张明', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '收到，感谢提醒', time: '2026-11-30 10:31:00' },
-  { conv: 5, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-10.svg', type: 'text', content: '我差 0.5 分，下午去问下辅导员。', time: '2026-11-30 12:30:00' },
+  { conv: 5, sender: 'other', name: '葛聪慧', avatar: 'images/avatars/avatar-6.svg', type: 'text', content: '素质学分没够的同学记得去补，截止到这周五。', time: '2026-12-03 10:28:00' },
+  { conv: 5, sender: 'other', name: '张明', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '收到，感谢提醒', time: '2026-12-03 10:31:00' },
+  { conv: 5, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-10.svg', type: 'text', content: '我差 0.5 分，下午去问下辅导员。', time: '2026-12-03 12:30:00' },
 
   // 服务号
-  { conv: 6, sender: 'other', type: 'text', content: '美团钱包：您有一笔支付成功提醒，金额 ¥23.50。', time: '2026-11-30 11:20:00' },
-  { conv: 6, sender: 'other', type: 'text', content: '中国移动：您本月流量已使用 80%，剩余 4.2GB。', time: '2026-11-30 11:28:00' },
+  { conv: 6, sender: 'other', type: 'text', content: '美团钱包：您有一笔支付成功提醒，金额 ¥23.50。', time: '2026-12-03 11:20:00' },
+  { conv: 6, sender: 'other', type: 'text', content: '中国移动：您本月流量已使用 80%，剩余 4.2GB。', time: '2026-12-03 11:28:00' },
 
   // 微信支付
-  { conv: 7, sender: 'other', type: 'text', content: '微信支付凭证', time: '2026-11-30 11:28:00' },
-  { conv: 7, sender: 'other', type: 'text', content: '已支付 ¥10.80', time: '2026-11-30 11:28:00' },
-  { conv: 7, sender: 'other', type: 'text', content: '收款方：瑞幸咖啡（大连软件园店）', time: '2026-11-30 11:28:00' },
+  { conv: 7, sender: 'other', type: 'text', content: '微信支付凭证', time: '2026-12-03 11:28:00' },
+  { conv: 7, sender: 'other', type: 'text', content: '已支付 ¥10.80', time: '2026-12-03 11:28:00' },
+  { conv: 7, sender: 'other', type: 'text', content: '收款方：瑞幸咖啡（大连软件园店）', time: '2026-12-03 11:28:00' },
 
   // 文件传输助手
-  { conv: 8, sender: 'me', type: 'file', content: '高级网页设计I-项目指导书.pdf', extra: { name: '高级网页设计I-项目指导书.pdf', size: '2.4 MB' }, time: '2026-11-30 10:02:00' },
-  { conv: 8, sender: 'me', type: 'file', content: '微信客户端-参考截图.png', extra: { name: '微信客户端-参考截图.png', size: '1.1 MB' }, time: '2026-11-30 10:05:00' },
-  { conv: 8, sender: 'me', type: 'image', content: 'images/moments/m-4.svg', extra: { w: 4, h: 3 }, time: '2026-11-30 10:08:00' },
-  { conv: 8, sender: 'me', type: 'text', content: '聊天记录已备份到本机', time: '2026-11-30 10:14:00' },
+  { conv: 8, sender: 'me', type: 'file', content: '高级网页设计I-项目指导书.pdf', extra: { name: '高级网页设计I-项目指导书.pdf', size: '2.4 MB' }, time: '2026-12-03 10:02:00' },
+  { conv: 8, sender: 'me', type: 'file', content: '微信客户端-参考截图.png', extra: { name: '微信客户端-参考截图.png', size: '1.1 MB' }, time: '2026-12-03 10:05:00' },
+  { conv: 8, sender: 'me', type: 'image', content: 'images/moments/m-4.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 10:08:00' },
+  { conv: 8, sender: 'me', type: 'text', content: '聊天记录已备份到本机', time: '2026-12-03 10:14:00' },
 
   // 宝～
-  { conv: 9, sender: 'other', type: 'text', content: '今天降温了，记得加衣服', time: '2026-11-29 21:10:00' },
-  { conv: 9, sender: 'me', type: 'text', content: '知道啦，你也是', time: '2026-11-29 21:12:00' },
-  { conv: 9, sender: 'other', type: 'text', content: '晚安，早点睡', time: '2026-11-29 21:30:00' },
-  { conv: 9, sender: 'other', type: 'text', content: '晚安啦', time: '2026-11-29 21:34:00' },
+  { conv: 9, sender: 'other', type: 'text', content: '今天降温了，记得加衣服', time: '2026-12-02 21:10:00' },
+  { conv: 9, sender: 'me', type: 'text', content: '知道啦，你也是', time: '2026-12-02 21:12:00' },
+  { conv: 9, sender: 'other', type: 'text', content: '晚安，早点睡', time: '2026-12-02 21:30:00' },
+  { conv: 9, sender: 'other', type: 'text', content: '晚安啦', time: '2026-12-02 21:34:00' },
 
   // 产品小助手
-  { conv: 10, sender: 'other', type: 'text', content: '你好，我是产品小助手，可以帮你快速了解微信桌面端的新功能。', time: '2026-11-30 09:40:00' },
-  { conv: 10, sender: 'other', type: 'text', content: '试试问我：怎么把聊天记录迁移到新电脑？', time: '2026-11-30 09:41:00' },
-  { conv: 10, sender: 'me', type: 'text', content: '好的，谢谢', time: '2026-11-30 09:45:00' },
+  { conv: 10, sender: 'other', type: 'text', content: '你好，我是产品小助手，可以帮你快速了解微信桌面端的新功能。', time: '2026-12-03 09:40:00' },
+  { conv: 10, sender: 'other', type: 'text', content: '试试问我：怎么把聊天记录迁移到新电脑？', time: '2026-12-03 09:41:00' },
+  { conv: 10, sender: 'me', type: 'text', content: '好的，谢谢', time: '2026-12-03 09:45:00' },
+
+  // 王老师
+  { conv: 11, sender: 'other', type: 'text', content: '论文初稿我看过了，整体不错', time: '2026-12-03 09:12:00' },
+  { conv: 11, sender: 'me', type: 'text', content: '谢谢老师，还有哪些地方要改？', time: '2026-12-03 09:18:00' },
+  { conv: 11, sender: 'other', type: 'text', content: '第三章的案例分析再补两个', time: '2026-12-03 09:20:00' },
+
+  // 李同学
+  { conv: 12, sender: 'other', type: 'text', content: '下午图书馆三楼见？', time: '2026-12-03 10:26:00' },
+  { conv: 12, sender: 'me', type: 'text', content: '可以，三点左右', time: '2026-12-03 10:30:00' },
+
+  // 周产品
+  { conv: 13, sender: 'other', type: 'text', content: '新版原型我发你邮箱了', time: '2026-12-03 11:05:00' },
+  { conv: 13, sender: 'me', type: 'text', content: '收到，我下午看', time: '2026-12-03 11:08:00' },
+
+  // 表哥
+  { conv: 14, sender: 'other', type: 'text', content: '周末回家吃饭不？', time: '2026-12-03 12:18:00' },
+  { conv: 14, sender: 'me', type: 'text', content: '回，周六上午到', time: '2026-12-03 12:20:00' },
+
+  // 快递小哥
+  { conv: 15, sender: 'other', type: 'text', content: '您的快递已放至菜鸟驿站，取件码 8-2-3021', time: '2026-12-03 13:02:00' },
+
+  // 摄影交流群
+  { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'image', content: 'images/moments/m-2.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 13:40:00' },
+  { conv: 16, sender: 'other', name: '咕咪', avatar: 'images/avatars/avatar-6.svg', type: 'text', content: '用的什么镜头？', time: '2026-12-03 13:41:00' },
+  { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '24-70，光圈 8', time: '2026-12-03 13:42:00' },
+  { conv: 16, sender: 'me', type: 'text', content: '构图真舒服', time: '2026-12-03 13:44:00' },
+  { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '下次一起去拍', time: '2026-12-03 13:45:00' },
+
+  // 读书会群
+  { conv: 17, sender: 'other', name: '木子', avatar: 'images/avatars/avatar-5.svg', type: 'text', content: '本周共读《人类简史》第三章', time: '2026-12-03 14:06:00' },
+  { conv: 17, sender: 'other', name: '小林', avatar: 'images/avatars/avatar-3.svg', type: 'text', content: '周六晚八点线上讨论', time: '2026-12-03 14:07:00' },
 ];
 
 const lhxInsertMessage = lhxDb.prepare(`
@@ -613,9 +658,9 @@ lhxMessages.forEach((item) => {
 
 // ---------- 9. 朋友圈 ----------
 const lhxMoments = [
-  { id: 1, userId: 3, content: '期末周的第一杯咖啡，续命成功。', images: 'images/moments/m-3.svg', location: '大连 · 东软信息学院', time: '2026-11-30 09:12:00' },
-  { id: 2, userId: 2, content: '后山的秋天，随手一拍都是壁纸。', images: 'images/moments/m-1.svg,images/moments/m-2.svg,images/moments/m-4.svg', location: '大连 · 软件园', time: '2026-11-29 17:40:00' },
-  { id: 3, userId: 4, content: '跑完五公里，风有点凉，但很爽。', images: null, location: '大连 · 星海广场', time: '2026-11-29 07:20:00' },
+  { id: 1, userId: 3, content: '期末周的第一杯咖啡，续命成功。', images: 'images/moments/m-3.svg', location: '大连 · 东软信息学院', time: '2026-12-03 09:12:00' },
+  { id: 2, userId: 2, content: '后山的秋天，随手一拍都是壁纸。', images: 'images/moments/m-1.svg,images/moments/m-2.svg,images/moments/m-4.svg', location: '大连 · 软件园', time: '2026-12-02 17:40:00' },
+  { id: 3, userId: 4, content: '跑完五公里，风有点凉，但很爽。', images: null, location: '大连 · 星海广场', time: '2026-12-02 07:20:00' },
   { id: 4, userId: 5, content: '第一次做巴斯克，卖相还过得去吧？', images: 'images/moments/m-5.svg', location: '家里', time: '2026-11-28 20:05:00' },
   { id: 5, userId: 6, content: '把收藏夹按主题重新整理了一遍，世界清静了。', images: 'images/moments/m-6.svg', location: null, time: '2026-11-27 22:10:00' },
   { id: 6, userId: 2, content: '用原生 JS 把聊天窗口写完了，明天继续接口联调。', images: null, location: '图书馆三楼', time: '2026-11-26 23:18:00' },
@@ -632,14 +677,14 @@ const lhxMomentLikes = [
 const lhxInsertMomentLike = lhxDb.prepare(
   'INSERT OR IGNORE INTO lhx_moment_likes (moment_id, user_id, created_at) VALUES (?, ?, ?)'
 );
-lhxMomentLikes.forEach(([momentId, userId]) => lhxInsertMomentLike.run(momentId, userId, '2026-11-30 10:00:00'));
+lhxMomentLikes.forEach(([momentId, userId]) => lhxInsertMomentLike.run(momentId, userId, '2026-12-03 10:00:00'));
 
 const lhxMomentComments = [
-  { momentId: 1, userId: 2, content: '同款续命，今天第三杯了', time: '2026-11-30 09:30:00' },
-  { momentId: 1, userId: 4, content: '带一杯到实验室呗', time: '2026-11-30 09:41:00' },
-  { momentId: 2, userId: 3, content: '第三张构图好看', time: '2026-11-29 18:02:00' },
-  { momentId: 2, userId: 5, content: '这是后山哪条路？', time: '2026-11-29 18:25:00' },
-  { momentId: 3, userId: 2, content: '自律的人最可怕', time: '2026-11-29 08:10:00' },
+  { momentId: 1, userId: 2, content: '同款续命，今天第三杯了', time: '2026-12-03 09:30:00' },
+  { momentId: 1, userId: 4, content: '带一杯到实验室呗', time: '2026-12-03 09:41:00' },
+  { momentId: 2, userId: 3, content: '第三张构图好看', time: '2026-12-02 18:02:00' },
+  { momentId: 2, userId: 5, content: '这是后山哪条路？', time: '2026-12-02 18:25:00' },
+  { momentId: 3, userId: 2, content: '自律的人最可怕', time: '2026-12-02 08:10:00' },
   { momentId: 4, userId: 2, content: '看着就很香', time: '2026-11-28 20:30:00' },
   { momentId: 4, userId: 6, content: '求配方', time: '2026-11-28 21:05:00' },
   { momentId: 5, userId: 2, content: '整理完记得分享模板', time: '2026-11-27 22:40:00' },

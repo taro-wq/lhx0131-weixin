@@ -10,21 +10,42 @@
   const W = window.LHXW;
   const input = document.getElementById('wxSearchInput');
   const box = document.getElementById('wxSearchResults');
+  const form = document.getElementById('wxSearchForm');
+  const sou = document.querySelector('.lhx-sou');
+
+  function runSearch(keyword) {
+    sou.classList.add('is-searching');
+    search(keyword);
+  }
 
   function init() {
     const keyword = new URLSearchParams(location.search).get('kw') || '';
     if (keyword) {
       input.value = keyword;
-      search(keyword);
+      runSearch(keyword);
     }
     input.addEventListener('input', LHX.debounce(() => {
       const value = input.value.trim();
       if (!value) {
-        box.innerHTML = '<div class="lhx-wx-empty">输入关键词开始搜索</div>';
+        box.innerHTML = '';
+        sou.classList.remove('is-searching');
         return;
       }
-      search(value);
+      runSearch(value);
     }, 280));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!value) return;
+      history.replaceState(null, '', `search.html?kw=${encodeURIComponent(value)}`);
+      runSearch(value);
+    });
+    document.querySelectorAll('.lhx-sou__tabs button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lhx-sou__tabs button').forEach((item) => item.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
     input.focus();
   }
 
