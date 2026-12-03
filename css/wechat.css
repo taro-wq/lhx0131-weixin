@@ -1191,6 +1191,134 @@ body.lhx-wx-auth-page img { display: block; }
 
 /* ==================== 16. 窄屏适配 ==================== */
 @media (max-width: 1120px) {
-  .lhx-wx-side { width: 225px; }
+  .lhx-wx-side { width: 252px; }
   .lhx-wx-panel { padding: 22px 24px 50px; }
 }
+
+/* ==================== 17. 微信 4.x 视觉校正 ==================== */
+body.lhx-wx {
+  --lhx-wx-rail: #d8e4dc;
+  background: linear-gradient(180deg, #e3ebe6 0%, #cfdcd5 100%);
+}
+.lhx-wx-app { background: transparent; }
+.lhx-wx-titlebar { height: 40px; background: transparent; padding-right: 8px; }
+.lhx-wx-titlebar__brand { display: none; }
+.lhx-wx-winbtn { width: 34px; height: 30px; color: #4b5850; }
+.lhx-wx-winbtn:hover { background: rgba(255, 255, 255, 0.5); }
+
+.lhx-wx-rail { width: 78px; padding: 8px 0 10px; background: transparent; }
+.lhx-wx-rail__avatar { width: 44px; height: 44px; margin-bottom: 16px; }
+.lhx-wx-rail__avatar img { width: 44px; height: 44px; border-radius: 8px; }
+.lhx-wx-rail__badge { border-color: #d8e4dc; }
+.lhx-wx-rail__btn { width: 44px; height: 44px; margin-bottom: 4px; color: #4f5f56; }
+.lhx-wx-rail__btn:hover { background: rgba(255, 255, 255, 0.55); color: #223029; }
+.lhx-wx-rail__btn .lhx-wx-icon { width: 24px; height: 24px; }
+.lhx-wx-rail__dot { border: 2px solid #d8e4dc; }
+.lhx-wx-rail__menu { left: 72px; }
+
+.lhx-wx-side { width: 300px; border-right: 0; }
+.lhx-wx-side__top { padding: 12px 12px 10px; gap: 10px; }
+.lhx-wx-search { height: 32px; padding: 0 10px; background: #ececec; border-radius: 6px; }
+.lhx-wx-search .lhx-wx-icon { width: 16px; height: 16px; }
+.lhx-wx-search input { font-size: 13px; }
+.lhx-wx-add { width: 32px; height: 32px; background: #ececec; }
+
+.lhx-wx-conv { padding: 12px; gap: 11px; }
+.lhx-wx-conv__avatar img { width: 42px; height: 42px; }
+.lhx-wx-conv__name { font-size: 14.5px; }
+.lhx-wx-conv__time { font-size: 11.5px; }
+.lhx-wx-conv.is-active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-right-color: #f5f5f5;
+}
+
+.lhx-wx-chat { background: #f5f5f5; }
+.lhx-wx-chat__head { height: 52px; padding: 0 18px; background: #f5f5f5; border-bottom: 1px solid #e9e9e9; }
+.lhx-wx-chat__title { font-size: 16px; font-weight: 500; }
+.lhx-wx-chat__body { padding: 16px 22px 8px; }
+.lhx-wx-msg__avatar { width: 40px; height: 40px; }
+.lhx-wx-msg__bubble { padding: 10px 13px; border: 0; }
+.lhx-wx-msg__bubble::before { display: none; }
+.lhx-wx-msg__bubble--self { background: #95ec69; color: #111; }
+.lhx-wx-msg__sender { color: #8c8c8c; }
+
+.lhx-wx-composer { border-top: 0; padding: 8px 14px 14px; background: transparent; }
+.lhx-wx-composer__box { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 12px 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+.lhx-wx-composer__input { height: 88px; }
+.lhx-wx-send:disabled { background: #f2f2f2; color: #b2b2b2; }
+
+/* 通讯录 */
+.lhx-wx-side__manage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0 12px 10px;
+  border: 1px solid #e7e7e7;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13.5px;
+  color: #333;
+}
+.lhx-wx-side__manage:hover { background: #fafafa; }
+.lhx-wx-side__manage .lhx-wx-icon { width: 17px; height: 17px; }
+.lhx-wx-contact { padding: 10px 14px; }
+.lhx-wx-contact img { width: 38px; height: 38px; }
+.lhx-wx-contact-group { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; }
+.lhx-wx-contact-group:hover { background: #ececec; }
+.lhx-wx-contact-group__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #f5a623;
+  flex: none;
+}
+.lhx-wx-contact-group__icon--green { background: #07c160; }
+.lhx-wx-contact-group__icon--blue { background: #2f7ef7; }
+.lhx-wx-contact-group__icon--gray { background: #8a8a8a; }
+.lhx-wx-contact-group__icon .lhx-wx-icon { width: 19px; height: 19px; }
+.lhx-wx-contact-group__name { flex: 1; font-size: 14px; }
+.lhx-wx-contact-group__count { font-size: 12px; color: #9a9a9a; }
+.lhx-wx-contact-empty { height: 100%; display: flex; align-items: center; justify-content: center; background: #fff; }
+.lhx-wx-contact-empty svg { width: 150px; height: 126px; color: #dcdcdc; }
+.lhx-wx-panel--contact { padding: 0; background: #fff; overflow: hidden; display: flex; }
+.lhx-wx-panel--contact > #wxContactPanel { flex: 1; min-height: 0; }
+
+/* 发现 / 收藏 左侧菜单 */
+.lhx-wx-side--menu { background: #f7f7f7; }
+.lhx-wx-menu__title { padding: 16px 18px 12px; font-size: 15px; font-weight: 500; color: #191919; }
+.lhx-wx-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 14px;
+  color: #333;
+  text-align: left;
+}
+.lhx-wx-menu__item:hover { background: #ececec; }
+.lhx-wx-menu__item.is-active { background: #07c160; color: #fff; }
+.lhx-wx-menu__item .lhx-wx-icon { width: 20px; height: 20px; color: #07c160; }
+.lhx-wx-menu__item.is-active .lhx-wx-icon { color: #fff; }
+.lhx-wx-menu__item--video .lhx-wx-icon { color: #f5a623; }
+.lhx-wx-menu__item--search .lhx-wx-icon { color: #fa5151; }
+.lhx-wx-menu__item--game .lhx-wx-icon { color: #2f7ef7; }
+.lhx-wx-menu__item--mini .lhx-wx-icon { color: #8b5cf6; }
+.lhx-wx-menu__foot { margin-top: auto; padding: 14px 18px; font-size: 11.5px; color: #b2b2b2; }
+
+/* 朋友圈 */
+.lhx-wx-moments__cover { height: 330px; }
+.lhx-wx-moments__me { right: 32px; bottom: 18px; }
+.lhx-wx-moments__me img { width: 64px; height: 64px; border-radius: 8px; }
+.lhx-wx-moments__feed { max-width: 680px; margin: 0 auto; padding: 34px 24px 70px; }

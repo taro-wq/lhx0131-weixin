@@ -15,13 +15,32 @@
     <div class="lhx-wx-body">
       <aside class="lhx-wx-rail" id="wxRail"></aside>
 
+      <section class="lhx-wx-side lhx-wx-side--menu">
+        <div class="lhx-wx-side__top">
+          <label class="lhx-wx-search">
+            <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/sprite.svg#lhx-i-search"></use></svg>
+            <input type="search" placeholder="搜索收藏" autocomplete="off">
+          </label>
+        </div>
+        <button class="lhx-wx-side__manage" type="button" id="wxFavNote">写笔记</button>
+        <a class="lhx-wx-menu__item is-active" href="favorites.html">
+          <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-collect"></use></svg>
+          全部收藏
+        </a>
+        <a class="lhx-wx-menu__item" href="favorites.html">最近使用</a>
+        <a class="lhx-wx-menu__item" href="favorites.html">图片与视频</a>
+        <a class="lhx-wx-menu__item" href="favorites.html">笔记</a>
+        <a class="lhx-wx-menu__item" href="favorites.html">文件</a>
+        <a class="lhx-wx-menu__item" href="favorites.html">聊天记录</a>
+        <a class="lhx-wx-menu__item" href="favorites.html">标签</a>
+        <div class="lhx-wx-menu__foot">已使用 19.8M 还剩 2.0G</div>
+      </section>
+
       <section class="lhx-wx-panel">
         <div class="lhx-wx-panel__head">
           <div>
-            <h1>收藏</h1>
-            <p>收藏的公众号文章，支持一键取消</p>
+            <h1>全部收藏</h1>
           </div>
-          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="news.html">去看看公众号</a>
         </div>
         <div id="wxFavoriteList">
           <div class="lhx-wx-empty">正在加载收藏…</div>

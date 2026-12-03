@@ -70,7 +70,6 @@
 
   function titlebarHtml() {
     return `
-      <span class="lhx-wx-titlebar__brand">微信 · 网页演示版</span>
       <button class="lhx-wx-winbtn" type="button" data-win="pin" title="置顶">${icon('pin')}</button>
       <button class="lhx-wx-winbtn" type="button" data-win="min" title="最小化">${icon('min')}</button>
       <button class="lhx-wx-winbtn" type="button" data-win="max" title="最大化">${icon('max')}</button>

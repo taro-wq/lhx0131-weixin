@@ -22,21 +22,25 @@
             <input type="search" id="wxContactSearch" placeholder="搜索联系人" autocomplete="off">
           </label>
         </div>
+        <button class="lhx-wx-side__manage" type="button" id="wxContactManage">
+          <svg class="lhx-wx-icon" aria-hidden="true"><use href="images/icons/wechat.svg#lhx-wx-contacts"></use></svg>
+          通讯录管理
+        </button>
         <div class="lhx-wx-list" id="wxContactList">
           <div class="lhx-wx-empty">正在加载通讯录…</div>
         </div>
       </section>
 
-      <section class="lhx-wx-panel" id="wxPanel">
-        <div class="lhx-wx-panel__head">
-          <div>
-            <h1>通讯录</h1>
-            <p>共 <b id="wxContactCount">0</b> 位联系人（含群聊）</p>
-          </div>
-          <a class="lhx-wx-btn lhx-wx-btn--ghost lhx-wx-btn--s" href="search.html">全局搜索</a>
-        </div>
+      <section class="lhx-wx-panel lhx-wx-panel--contact" id="wxPanel">
         <div id="wxContactPanel">
-          <div class="lhx-wx-empty">选择左侧联系人查看资料</div>
+          <div class="lhx-wx-contact-empty">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <g fill="currentColor">
+                <path d="M46 8C24 8 6 22 6 39c0 9 5 17 14 23l-3 12 13-7c5 2 10 3 16 3 22 0 40-14 40-31S68 8 46 8Z"/>
+                <path d="M84 36c-18 0-32 11-32 25 0 8 4 14 11 19l-2 9 10-5c4 1 8 2 13 2 18 0 32-11 32-25S102 36 84 36Z"/>
+              </g>
+            </svg>
+          </div>
         </div>
       </section>
     </div>

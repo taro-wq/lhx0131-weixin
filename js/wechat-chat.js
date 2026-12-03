@@ -117,7 +117,7 @@
   function renderHead(detail) {
     const contact = detail.contact;
     const name = contact.kind === 'group' ? contact.nickname : (contact.remark || contact.nickname);
-    const sub = contact.kind === 'group' ? `${contact.memberCount} 人` : (contact.region || '');
+    const sub = contact.kind === 'group' ? `(${contact.memberCount})` : '';
     $('wxChatHead').innerHTML = `
       <div class="lhx-wx-chat__title">${W.escape(name)}${sub ? `<span class="lhx-wx-chat__sub">${W.escape(sub)}</span>` : ''}</div>
       <div class="lhx-wx-chat__tools">

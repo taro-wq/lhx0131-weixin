@@ -17,6 +17,8 @@
 
   function init() {
     $('wxContactSearch').addEventListener('input', LHX.debounce(renderList, 120));
+    const manage = $('wxContactManage');
+    if (manage) manage.addEventListener('click', () => LHX.toast('通讯录管理为界面演示功能'));
     load();
   }
 
@@ -24,14 +26,43 @@
     try {
       const data = await LHX.fetch('/contacts');
       contacts = data.list;
-      $('wxContactCount').textContent = String(data.total);
+      const countEl = $('wxContactCount');
+      if (countEl) countEl.textContent = String(data.total);
       const wanted = Number(new URLSearchParams(location.search).get('id'));
-      const target = contacts.find((item) => item.id === wanted) || contacts[0];
+      const target = contacts.find((item) => item.id === wanted);
       renderList();
       if (target) open(target.id);
     } catch (error) {
       $('wxContactList').innerHTML = W.emptyHtml('无法加载通讯录', error.message);
     }
+  }
+
+  function groupEntriesHtml() {
+    return `
+      <div class="lhx-wx-contact-group" data-group="新的朋友">
+        <span class="lhx-wx-contact-group__icon lhx-wx-contact-group__icon--green">${W.icon('contacts')}</span>
+        <span class="lhx-wx-contact-group__name">新的朋友</span>
+      </div>
+      <div class="lhx-wx-contact-group" data-group="公众号、服务号">
+        <span class="lhx-wx-contact-group__icon lhx-wx-contact-group__icon--blue">${W.icon('read')}</span>
+        <span class="lhx-wx-contact-group__name">公众号、服务号</span>
+        <span class="lhx-wx-contact-group__count">62</span>
+      </div>
+      <div class="lhx-wx-contact-group" data-group="企业微信联系人">
+        <span class="lhx-wx-contact-group__icon lhx-wx-contact-group__icon--gray">${W.icon('contacts')}</span>
+        <span class="lhx-wx-contact-group__name">企业微信联系人</span>
+        <span class="lhx-wx-contact-group__count">11</span>
+      </div>
+      <div class="lhx-wx-contact-group" data-group="我的企业">
+        <span class="lhx-wx-contact-group__icon lhx-wx-contact-group__icon--gray">${W.icon('group')}</span>
+        <span class="lhx-wx-contact-group__name">我的企业</span>
+        <span class="lhx-wx-contact-group__count">1</span>
+      </div>
+      <div class="lhx-wx-contact-group" data-group="联系人">
+        <span class="lhx-wx-contact-group__icon lhx-wx-contact-group__icon--green">${W.icon('contacts')}</span>
+        <span class="lhx-wx-contact-group__name">联系人</span>
+        <span class="lhx-wx-contact-group__count">${contacts.length}</span>
+      </div>`;
   }
 
   function renderList() {
@@ -50,6 +81,7 @@
     const letters = [...new Set(normal.map((item) => item.letter))].sort();
 
     let html = '';
+    if (!keyword) html += groupEntriesHtml();
     if (starred.length) html += `<div class="lhx-wx-letter">星标朋友</div>${starred.map(itemHtml).join('')}`;
     letters.forEach((letter) => {
       const group = normal.filter((item) => item.letter === letter);
@@ -57,6 +89,9 @@
     });
     $('wxContactList').innerHTML = html;
 
+    $('wxContactList').querySelectorAll('[data-group]').forEach((el) => {
+      el.addEventListener('click', () => LHX.toast(`${el.dataset.group}（界面演示）`));
+    });
     $('wxContactList').querySelectorAll('[data-id]').forEach((el) => {
       el.addEventListener('click', () => open(Number(el.dataset.id)));
     });

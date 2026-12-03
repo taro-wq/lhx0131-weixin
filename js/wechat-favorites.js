@@ -73,5 +73,9 @@
     if (row) location.href = `detail.html?id=${row.dataset.open}`;
   });
 
-  document.addEventListener('DOMContentLoaded', load);
+  document.addEventListener('DOMContentLoaded', () => {
+    const note = document.getElementById('wxFavNote');
+    if (note) note.addEventListener('click', () => LHX.toast('写笔记为界面演示功能'));
+    load();
+  });
 })();
