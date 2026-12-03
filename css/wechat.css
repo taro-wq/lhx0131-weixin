@@ -1479,6 +1479,10 @@ body.lhx-wx {
 .lhx-sou.is-searching .lhx-sou__center { margin-top: 24px; }
 .lhx-sou.is-searching .lhx-sou__tabs { margin-bottom: 24px; }
 
+/* 搜一搜官方图标 */
+.lhx-sou__mark { width: 24px; height: 24px; border-radius: 0; background: none; object-fit: contain; }
+.lhx-sou__bigmark { display: block; width: 92px; height: 92px; border-radius: 0; background: none; object-fit: contain; }
+
 /* 个人资料卡（点击头像） */
 .lhx-wx-rail__avatar { border: 0; background: none; padding: 0; cursor: pointer; }
 .lhx-wx-profile-mask {
