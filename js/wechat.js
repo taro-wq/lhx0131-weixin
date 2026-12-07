@@ -122,7 +122,7 @@
       logoutBtn.addEventListener('click', () => {
         LHX.clearAuth();
         LHX.toast('已退出登录');
-        setTimeout(() => { location.href = 'index.html'; }, 500);
+        setTimeout(() => { location.href = 'login.html'; }, 500);
       });
     }
 
@@ -147,6 +147,10 @@
   }
 
   function mount() {
+    if (!LHX.getToken()) {
+      location.replace(LHX.loginUrl());
+      return;
+    }
     const page = document.body.dataset.page || 'chat';
     const rail = document.getElementById('wxRail');
     const titlebar = document.getElementById('wxTitlebar');

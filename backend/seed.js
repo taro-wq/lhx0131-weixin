@@ -56,8 +56,8 @@ lhxCategories.forEach((item) => lhxInsertCategory.run(item.name, item.slug, item
 // ---------- 2. 用户 ----------
 const lhxPassword = lhxHashPassword('lhx123456');
 const lhxUsers = [
-  { username: 'admin', nickname: '刘恒湘', email: 'liuhengxiang1021@qq.com', avatar: 'images/avatars/avatar-1.svg', role: 'admin', createdAt: '2026-11-17 09:20:00' },
-  { username: 'demo', nickname: '演示用户', email: 'demo@lhx-weixin.cn', avatar: 'images/avatars/avatar-2.svg', role: 'user', createdAt: '2026-11-19 14:10:00' },
+  { username: 'admin', nickname: '刘恒湘', email: 'liuhengxiang1021@qq.com', avatar: 'images/avatars/avatar-me.jpg', role: 'admin', createdAt: '2026-11-17 09:20:00' },
+  { username: 'demo', nickname: '演示用户', email: 'demo@lhx-weixin.cn', avatar: 'images/avatars/avatar-me.jpg', role: 'user', createdAt: '2026-11-19 14:10:00' },
   { username: 'xiaolin', nickname: '小林同学', email: 'xiaolin@lhx-weixin.cn', avatar: 'images/avatars/avatar-3.svg', role: 'user', createdAt: '2026-11-21 10:05:00' },
   { username: 'azhe', nickname: '阿哲', email: 'azhe@lhx-weixin.cn', avatar: 'images/avatars/avatar-4.svg', role: 'user', createdAt: '2026-11-25 16:40:00' },
   { username: 'anran', nickname: '安然', email: 'anran@lhx-weixin.cn', avatar: 'images/avatars/avatar-5.svg', role: 'user', createdAt: '2026-11-27 11:30:00' },
@@ -484,7 +484,7 @@ lhxFavorites.forEach((articleId) => lhxInsertFavorite.run(articleId, lhxNow));
 
 // ---------- 6. 联系人（owner_id = 2，即 demo 账号） ----------
 const lhxContacts = [
-  { id: 1, wechatId: 'gumimi_1024', nickname: '咕咪（围巾）', remark: '咕咪', avatar: 'images/avatars/avatar-6.svg', kind: 'person', members: 0, region: '上海 浦东', signature: '今天也要好好吃饭。', phone: '138 0013 8000', email: 'gumimi@lhx-weixin.cn', tags: '同学,摄影', letter: 'G', starred: 1 },
+  { id: 1, wechatId: 'gumimi_1024', nickname: '咕咪（围巾）', remark: '咕咪', avatar: 'images/avatars/avatar-gumi.jpg', kind: 'person', members: 0, region: '上海 浦东', signature: '今天也要好好吃饭。', phone: '138 0013 8000', email: 'gumimi@lhx-weixin.cn', tags: '同学,摄影', letter: 'G', starred: 1 },
   { id: 2, wechatId: 'ddoo_group', nickname: '大东软互助交流群', remark: null, avatar: 'images/avatars/group-1.svg', kind: 'group', members: 328, region: null, signature: null, phone: null, email: null, tags: '学习,互助', letter: 'D', starred: 0 },
   { id: 3, wechatId: 'official_account', nickname: '公众号', remark: null, avatar: 'images/avatars/official.svg', kind: 'official', members: 0, region: null, signature: null, phone: null, email: null, tags: null, letter: 'G', starred: 0 },
   { id: 4, wechatId: 'neusoft_class_group', nickname: '东软代课群', remark: null, avatar: 'images/avatars/group-2.svg', kind: 'group', members: 96, region: null, signature: null, phone: null, email: null, tags: '课程', letter: 'D', starred: 0 },
@@ -502,7 +502,7 @@ const lhxContacts = [
   { id: 16, wechatId: 'teacher_wang', nickname: '王老师', remark: '王老师', avatar: 'images/avatars/avatar-1.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '认真做事，踏实做人。', phone: null, email: 'wang@lhx-weixin.cn', tags: '老师', letter: 'W', starred: 1 },
   { id: 17, wechatId: 'li_student', nickname: '李同学', remark: '李同学', avatar: 'images/avatars/avatar-2.svg', kind: 'person', members: 0, region: '辽宁 沈阳', signature: '图书馆常驻选手。', phone: null, email: null, tags: '同学', letter: 'L', starred: 0 },
   { id: 18, wechatId: 'zhou_pm', nickname: '周产品', remark: '周产品', avatar: 'images/avatars/avatar-3.svg', kind: 'person', members: 0, region: '北京 朝阳', signature: '需求先对齐，再动手。', phone: '133 0013 3000', email: 'zhou@lhx-weixin.cn', tags: '工作,产品', letter: 'Z', starred: 0 },
-  { id: 19, wechatId: 'cousin_ge', nickname: '表哥', remark: '表哥', avatar: 'images/avatars/avatar-4.svg', kind: 'person', members: 0, region: '山东 济南', signature: '常回家看看。', phone: '132 0013 2000', email: null, tags: '家人', letter: 'B', starred: 0 },
+  { id: 19, wechatId: 'brother_ge', nickname: '哥哥', remark: '哥哥', avatar: 'images/avatars/avatar-brother.jpg', kind: 'person', members: 0, region: '山东 济南', signature: '常回家看看。', phone: '132 0013 2000', email: null, tags: '家人', letter: 'G', starred: 0 },
   { id: 20, wechatId: 'courier_dl', nickname: '快递小哥', remark: '快递小哥', avatar: 'images/avatars/avatar-5.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '您的快递正在派送中。', phone: '131 0013 1000', email: null, tags: null, letter: 'K', starred: 0 },
   { id: 21, wechatId: 'photo_club', nickname: '摄影交流群', remark: null, avatar: 'images/avatars/group-2.svg', kind: 'group', members: 128, region: null, signature: null, phone: null, email: null, tags: '摄影', letter: 'S', starred: 0 },
   { id: 22, wechatId: 'reading_club', nickname: '读书会群', remark: null, avatar: 'images/avatars/group-3.svg', kind: 'group', members: 56, region: null, signature: null, phone: null, email: null, tags: '读书', letter: 'D', starred: 0 },
@@ -556,9 +556,9 @@ const lhxMessages = [
   { conv: 1, sender: 'other', type: 'text', content: '在吗？刚看到你发的朋友圈，那张后山的照片拍得真好看', time: '2026-12-03 13:58:00' },
   { conv: 1, sender: 'me', type: 'text', content: '哈哈谢谢，下午光线刚好', time: '2026-12-03 14:01:00' },
   { conv: 1, sender: 'other', type: 'text', content: '下次去记得叫上我，我最近也想出去走走', time: '2026-12-03 14:03:00' },
-  { conv: 1, sender: 'me', type: 'image', content: 'images/moments/m-1.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 14:05:00' },
+  { conv: 1, sender: 'me', type: 'image', content: 'images/chat/chat-scenery-1.jpg', extra: { w: 408, h: 900 }, time: '2026-12-03 14:05:00' },
   { conv: 1, sender: 'other', type: 'text', content: '这个角度的色彩绝了', time: '2026-12-03 14:06:00' },
-  { conv: 1, sender: 'other', type: 'image', content: 'images/moments/m-2.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 14:12:00' },
+  { conv: 1, sender: 'other', type: 'image', content: 'images/chat/chat-scenery-2.jpg', extra: { w: 675, h: 900 }, time: '2026-12-03 14:12:00' },
   { conv: 1, sender: 'me', type: 'text', content: '你这张是在星海拍的吧', time: '2026-12-03 14:15:00' },
   { conv: 1, sender: 'other', type: 'text', content: '对，傍晚六点多，人特别少', time: '2026-12-03 14:16:00' },
   { conv: 1, sender: 'me', type: 'sticker', content: 'images/moments/sticker-1.svg', extra: { w: 1, h: 1 }, time: '2026-12-03 14:20:00' },
@@ -599,7 +599,7 @@ const lhxMessages = [
   // 文件传输助手
   { conv: 8, sender: 'me', type: 'file', content: '高级网页设计I-项目指导书.pdf', extra: { name: '高级网页设计I-项目指导书.pdf', size: '2.4 MB' }, time: '2026-12-03 10:02:00' },
   { conv: 8, sender: 'me', type: 'file', content: '微信客户端-参考截图.png', extra: { name: '微信客户端-参考截图.png', size: '1.1 MB' }, time: '2026-12-03 10:05:00' },
-  { conv: 8, sender: 'me', type: 'image', content: 'images/moments/m-4.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 10:08:00' },
+  { conv: 8, sender: 'me', type: 'image', content: 'images/chat/chat-1.jpg', extra: { w: 385, h: 900 }, time: '2026-12-03 10:08:00' },
   { conv: 8, sender: 'me', type: 'text', content: '聊天记录已备份到本机', time: '2026-12-03 10:14:00' },
 
   // 宝～
@@ -626,7 +626,7 @@ const lhxMessages = [
   { conv: 13, sender: 'other', type: 'text', content: '新版原型我发你邮箱了', time: '2026-12-03 11:05:00' },
   { conv: 13, sender: 'me', type: 'text', content: '收到，我下午看', time: '2026-12-03 11:08:00' },
 
-  // 表哥
+  // 哥哥
   { conv: 14, sender: 'other', type: 'text', content: '周末回家吃饭不？', time: '2026-12-03 12:18:00' },
   { conv: 14, sender: 'me', type: 'text', content: '回，周六上午到', time: '2026-12-03 12:20:00' },
 
@@ -634,7 +634,7 @@ const lhxMessages = [
   { conv: 15, sender: 'other', type: 'text', content: '您的快递已放至菜鸟驿站，取件码 8-2-3021', time: '2026-12-03 13:02:00' },
 
   // 摄影交流群
-  { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'image', content: 'images/moments/m-2.svg', extra: { w: 4, h: 3 }, time: '2026-12-03 13:40:00' },
+  { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'image', content: 'images/chat/chat-snowman.jpg', extra: { w: 408, h: 900 }, time: '2026-12-03 13:40:00' },
   { conv: 16, sender: 'other', name: '咕咪', avatar: 'images/avatars/avatar-6.svg', type: 'text', content: '用的什么镜头？', time: '2026-12-03 13:41:00' },
   { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '24-70，光圈 8', time: '2026-12-03 13:42:00' },
   { conv: 16, sender: 'me', type: 'text', content: '构图真舒服', time: '2026-12-03 13:44:00' },
