@@ -56,9 +56,9 @@ lhxApp.get('/admin', (req, res) => res.redirect('/admin/dashboard.html'));
 lhxApp.use(express.static(LHX_ROOT, {
   extensions: ['html'],
   index: 'index.html',
-  maxAge: '1h',
+  etag: true,
   setHeaders(res, filePath) {
-    if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+    if (/\.(html|js|css)$/.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
   },
 }));
 
