@@ -11,7 +11,7 @@
   const W = window.LHXW;
   const mode = document.body.dataset.mode || 'list';
   const $ = (id) => document.getElementById(id);
-  const currentUser = LHX.getUser() || { nickname: '演示用户', avatar: 'images/avatars/avatar-2.svg' };
+  const currentUser = LHX.getUser() || { nickname: '刘恒湘', avatar: 'images/avatars/avatar-me.jpg' };
 
   function init() {
     const nameEl = $('wxMomentsMeName');

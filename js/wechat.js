@@ -40,7 +40,7 @@
   function currentUser() {
     const user = LHX.getUser();
     if (user && user.nickname) return user;
-    return { nickname: '演示用户', avatar: 'images/avatars/avatar-2.svg' };
+    return { nickname: '刘恒湘', avatar: 'images/avatars/avatar-me.jpg' };
   }
 
   function showProfileCard() {
@@ -52,8 +52,8 @@
     mask.innerHTML = `
       <div class="lhx-wx-profile-card">
         <button class="lhx-wx-profile-card__close" type="button" data-profile-close title="关闭">×</button>
-        <img class="lhx-wx-profile-card__avatar" src="${LHX.asset(user.avatar || 'images/avatars/avatar-2.svg')}" alt="">
-        <h3>${esc(user.nickname || '演示用户')}</h3>
+        <img class="lhx-wx-profile-card__avatar" src="${LHX.asset(user.avatar || 'images/avatars/avatar-me.jpg')}" alt="">
+        <h3>${esc(user.nickname || '刘恒湘')}</h3>
         <p class="lhx-wx-profile-card__meta">微信号：${esc(user.username || 'demo_lhx')}</p>
         <p class="lhx-wx-profile-card__meta">地区：辽宁 大连</p>
         <div class="lhx-wx-profile-card__qr"><img src="${LHX.asset('images/qr-download.png')}" alt="二维码"></div>
@@ -89,7 +89,8 @@
       <button class="lhx-wx-rail__btn" type="button" id="wxRailPhone" title="手机互传">${icon('phone')}</button>
       <button class="lhx-wx-rail__btn" type="button" id="wxRailMenuBtn" title="更多">${icon('more')}</button>
       <div class="lhx-wx-rail__menu" id="wxRailMenu">
-        <a href="profile.html">${sprite('user')}个人资料</a>
+        <button type="button" id="wxRailProfile">${sprite('user')}个人资料</button>
+        <a href="ai.html">${sprite('spark')}AI 助手</a>
         <a href="discover.html">${icon('moments')}发现</a>
         <a href="news.html">${icon('read')}公众号</a>
         <a href="admin/dashboard.html">${sprite('dashboard')}后台管理</a>
@@ -115,6 +116,14 @@
         menu.classList.toggle('is-open');
       });
       document.addEventListener('click', () => menu.classList.remove('is-open'));
+    }
+
+    const profileMenuBtn = document.getElementById('wxRailProfile');
+    if (profileMenuBtn) {
+      profileMenuBtn.addEventListener('click', () => {
+        menu.classList.remove('is-open');
+        showProfileCard();
+      });
     }
 
     const logoutBtn = document.getElementById('wxRailLogout');

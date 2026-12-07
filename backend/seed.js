@@ -57,7 +57,7 @@ lhxCategories.forEach((item) => lhxInsertCategory.run(item.name, item.slug, item
 const lhxPassword = lhxHashPassword('lhx123456');
 const lhxUsers = [
   { username: 'admin', nickname: '刘恒湘', email: 'liuhengxiang1021@qq.com', avatar: 'images/avatars/avatar-me.jpg', role: 'admin', createdAt: '2026-11-17 09:20:00' },
-  { username: 'demo', nickname: '演示用户', email: 'demo@lhx-weixin.cn', avatar: 'images/avatars/avatar-me.jpg', role: 'user', createdAt: '2026-11-19 14:10:00' },
+  { username: 'demo', nickname: '刘恒湘', email: 'demo@lhx-weixin.cn', avatar: 'images/avatars/avatar-me.jpg', role: 'user', createdAt: '2026-11-19 14:10:00' },
   { username: 'xiaolin', nickname: '小林同学', email: 'xiaolin@lhx-weixin.cn', avatar: 'images/avatars/avatar-3.svg', role: 'user', createdAt: '2026-11-21 10:05:00' },
   { username: 'azhe', nickname: '阿哲', email: 'azhe@lhx-weixin.cn', avatar: 'images/avatars/avatar-4.svg', role: 'user', createdAt: '2026-11-25 16:40:00' },
   { username: 'anran', nickname: '安然', email: 'anran@lhx-weixin.cn', avatar: 'images/avatars/avatar-5.svg', role: 'user', createdAt: '2026-11-27 11:30:00' },
@@ -471,7 +471,7 @@ const lhxInsertComment = lhxDb.prepare(
 );
 lhxComments.forEach((item) => lhxInsertComment.run(item.articleId, item.userId, item.content, item.createdAt));
 
-// ---------- 5. 收藏（演示用户 demo） ----------
+// ---------- 5. 收藏（刘恒湘 demo） ----------
 const lhxFavorites = [1, 6, 11, 16, 19];
 const lhxInsertFavorite = lhxDb.prepare(
   'INSERT OR IGNORE INTO lhx_favorites (user_id, article_id, created_at) VALUES (2, ?, ?)'

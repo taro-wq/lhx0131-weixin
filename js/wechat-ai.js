@@ -70,7 +70,7 @@
   }
 
   function userBubble(text) {
-    const user = LHX.getUser() || { avatar: 'images/avatars/avatar-2.svg' };
+    const user = LHX.getUser() || { avatar: 'images/avatars/avatar-me.jpg' };
     return `<div class="lhx-wx-msg lhx-wx-msg--self">
       <img class="lhx-wx-msg__avatar" src="${LHX.asset(user.avatar || 'images/avatars/avatar-2.svg')}" alt="">
       <div class="lhx-wx-msg__content">
