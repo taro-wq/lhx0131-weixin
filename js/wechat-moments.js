@@ -17,7 +17,7 @@
     const nameEl = $('wxMomentsMeName');
     const avatarEl = $('wxMomentsMeAvatar');
     if (nameEl) nameEl.textContent = currentUser.nickname;
-    if (avatarEl) avatarEl.src = LHX.asset(currentUser.avatar || 'images/avatars/avatar-2.svg');
+    if (avatarEl) avatarEl.src = LHX.asset(currentUser.avatar || 'images/avatars/avatar-me.jpg');
 
     $('wxMomentFeed').addEventListener('click', onClick);
     $('wxMomentFeed').addEventListener('keydown', onKeydown);

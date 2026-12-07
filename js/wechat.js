@@ -78,7 +78,7 @@
     const user = currentUser();
     return `
       <button class="lhx-wx-rail__avatar" type="button" id="wxRailAvatar" title="${esc(user.nickname)}">
-        <img src="${LHX.asset(user.avatar || 'images/avatars/avatar-2.svg')}" alt="我的头像">
+        <img src="${LHX.asset(user.avatar || 'images/avatars/avatar-me.jpg')}" alt="我的头像">
         <span class="lhx-wx-rail__badge lhx-wx-hidden" id="wxRailUnread"></span>
       </button>
       ${NAV_ITEMS.map((item) => `

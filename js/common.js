@@ -29,7 +29,19 @@
 
   function lhxGetUser() {
     try {
-      return JSON.parse(localStorage.getItem(LHX_USER_KEY) || 'null');
+      const lhxUser = JSON.parse(localStorage.getItem(LHX_USER_KEY) || 'null');
+      if (!lhxUser) return null;
+      let lhxChanged = false;
+      if (!lhxUser.nickname || lhxUser.nickname === '演示用户') {
+        lhxUser.nickname = '刘恒湘';
+        lhxChanged = true;
+      }
+      if (!lhxUser.avatar || /avatar-2\.svg$/.test(lhxUser.avatar)) {
+        lhxUser.avatar = 'images/avatars/avatar-me.jpg';
+        lhxChanged = true;
+      }
+      if (lhxChanged) localStorage.setItem(LHX_USER_KEY, JSON.stringify(lhxUser));
+      return lhxUser;
     } catch {
       return null;
     }

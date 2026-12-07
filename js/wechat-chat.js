@@ -15,7 +15,7 @@
   let activeMessages = [];
   let activeId = 0;
   let activeContact = null;
-  let selfAvatar = 'images/avatars/avatar-2.svg';
+  let selfAvatar = 'images/avatars/avatar-me.jpg';
 
   const $ = (id) => document.getElementById(id);
 
@@ -87,7 +87,7 @@
       activeContact = detail.contact;
       activeMessages = messageData.list;
       const user = LHX.getUser();
-      selfAvatar = (user && user.avatar) || 'images/avatars/avatar-2.svg';
+      selfAvatar = (user && user.avatar) || 'images/avatars/avatar-me.jpg';
 
       renderHead(detail);
       renderMessages(messageData.list);
