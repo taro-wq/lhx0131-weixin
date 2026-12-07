@@ -32,7 +32,7 @@
 | `contact.html?id=` | 联系人详细资料 |
 | `moments.html` | 朋友圈时间线：图片网格、点赞、评论 |
 | `moment-detail.html?id=` | 朋友圈详情 |
-| `discover.html` | 发现页：朋友圈、公众号、收藏、AI 助手入口 |
+| `discover.html` | 发现页：朋友圈、视频号、搜一搜、游戏、小程序（后三者为界面演示） |
 | `favorites.html` | 我的收藏（登录后） |
 | `search.html?kw=` | 搜一搜：联系人 / 聊天记录 / 公众号文章 |
 | `news.html` | 公众号文章列表（分类筛选、分页加载） |

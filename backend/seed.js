@@ -529,7 +529,7 @@ const lhxConversations = [
   { id: 4, contactId: 4, last: '王小雨：那我负责接口和数据库。', time: '2026-12-03 12:38:00', unread: 1, pinned: 0, muted: 1 },
   { id: 5, contactId: 5, last: '李思远：我差 0.5 分，下午去问下辅导员。', time: '2026-12-03 12:30:00', unread: 0, pinned: 0, muted: 0 },
   { id: 6, contactId: 6, last: '中国移动：您本月流量已使用 80%', time: '2026-12-03 11:28:00', unread: 0, pinned: 0, muted: 0 },
-  { id: 7, contactId: 7, last: '已支付 ¥10.80', time: '2026-12-03 11:28:00', unread: 0, pinned: 0, muted: 0 },
+  { id: 7, contactId: 7, last: '零钱提现成功 ¥1,000.00', time: '2026-12-06 17:29:00', unread: 0, pinned: 0, muted: 0 },
   { id: 8, contactId: 8, last: '[聊天记录]', time: '2026-12-03 10:14:00', unread: 0, pinned: 1, muted: 0 },
   { id: 9, contactId: 9, last: '晚安啦', time: '2026-12-02 21:34:00', unread: 0, pinned: 0, muted: 0 },
   { id: 10, contactId: 10, last: '好的，谢谢', time: '2026-12-03 09:45:00', unread: 0, pinned: 0, muted: 0 },
@@ -591,10 +591,76 @@ const lhxMessages = [
   { conv: 6, sender: 'other', type: 'text', content: '美团钱包：您有一笔支付成功提醒，金额 ¥23.50。', time: '2026-12-03 11:20:00' },
   { conv: 6, sender: 'other', type: 'text', content: '中国移动：您本月流量已使用 80%，剩余 4.2GB。', time: '2026-12-03 11:28:00' },
 
-  // 微信支付
-  { conv: 7, sender: 'other', type: 'text', content: '微信支付凭证', time: '2026-12-03 11:28:00' },
-  { conv: 7, sender: 'other', type: 'text', content: '已支付 ¥10.80', time: '2026-12-03 11:28:00' },
-  { conv: 7, sender: 'other', type: 'text', content: '收款方：瑞幸咖啡（大连软件园店）', time: '2026-12-03 11:28:00' },
+  // 微信支付（真实支付凭证卡片）
+  {
+    conv: 7, sender: 'other', type: 'pay-receipt', content: '支付成功',
+    extra: {
+      merchant: '清泉包子铺', payMethod: '使用零钱支付', amount: '6.00',
+      rows: [{ label: '交易状态', value: '支付成功，对方已收款' }],
+      links: ['查看交易详情'],
+    },
+    time: '2026-12-06 09:42:00',
+  },
+  {
+    conv: 7, sender: 'other', type: 'pay-notice', content: '查看交易详情',
+    extra: {
+      links: [{ text: '查看交易详情' }, { text: '留言', desc: '可给对方留言复购、咨询' }],
+    },
+    time: '2026-12-06 11:40:00',
+  },
+  {
+    conv: 7, sender: 'other', type: 'pay-service', content: '「先享后付」服务使用通知',
+    extra: {
+      app: '微信支付分',
+      title: '「先享后付」服务使用通知',
+      rows: [
+        { label: '服务商家', value: '智云悦购' },
+        { label: '先享服务', value: '先选后付款' },
+        { label: '付款方式', value: '优先从零钱自动支付' },
+      ],
+      links: ['查看服务使用详情'],
+      score: '632分',
+    },
+    time: '2026-12-06 11:43:00',
+  },
+  {
+    conv: 7, sender: 'other', type: 'pay-receipt', content: '支付成功',
+    extra: {
+      merchant: '智云食品', payMethod: '通过零钱扣款', amount: '3.00',
+      rows: [
+        { label: '扣款服务', value: '智云悦购' },
+        { label: '扣款内容', value: '先享后付' },
+      ],
+      links: ['查看订单详情'],
+    },
+    time: '2026-12-06 11:44:00',
+  },
+  {
+    conv: 7, sender: 'other', type: 'pay-notice', content: '零钱提现成功',
+    extra: {
+      rows: [
+        { label: '提现银行', value: '建设银行(4131)' },
+        { label: '提现时间', value: '2026-12-06 17:28:57' },
+        { label: '到账时间', value: '2026-12-06 17:28:57' },
+        { label: '备注', value: '如有银行入账结果等问题，轻触消息可查看详情和联系银行客服等' },
+      ],
+      tip: '本次提现服务费 ¥0.05 已全免',
+      links: [{ text: '查看此银行卡余额' }, { text: '提现笔笔省', desc: '领取提现免费券' }],
+    },
+    time: '2026-12-06 17:28:57',
+  },
+  {
+    conv: 7, sender: 'other', type: 'pay-service', content: '本次提现服务费全免',
+    extra: {
+      title: '本次提现服务费全免',
+      rows: [
+        { label: '活动', value: '提现服务费免单' },
+        { label: '详情', value: '¥0.05 提现服务费已全部免除' },
+      ],
+      links: ['去节省更多提现服务费'],
+    },
+    time: '2026-12-06 17:29:00',
+  },
 
   // 文件传输助手
   { conv: 8, sender: 'me', type: 'file', content: '高级网页设计I-项目指导书.pdf', extra: { name: '高级网页设计I-项目指导书.pdf', size: '2.4 MB' }, time: '2026-12-03 10:02:00' },

@@ -86,6 +86,7 @@
       ]);
       activeContact = detail.contact;
       activeMessages = messageData.list;
+      togglePayMode(activeContact);
       const user = LHX.getUser();
       selfAvatar = (user && user.avatar) || 'images/avatars/avatar-me.jpg';
 
@@ -130,7 +131,83 @@
     });
   }
 
+  function togglePayMode(contact) {
+    const isPay = !!contact && (contact.wechatId === 'wxpay' || contact.nickname === '微信支付');
+    const chat = $('wxChat');
+    const paybar = $('wxPayBar');
+    const composer = document.querySelector('.lhx-wx-composer');
+    if (chat) chat.classList.toggle('is-pay', isPay);
+    if (paybar) paybar.classList.toggle('lhx-wx-hidden', !isPay);
+    if (composer) composer.classList.toggle('lhx-wx-hidden', isPay);
+    if (isPay) $('wxEmojiPanel').classList.remove('is-open');
+  }
+
+  function payRowsHtml(rows) {
+    return (rows || []).map((row) => `
+      <div class="lhx-wx-pay-card__row">
+        <span class="lhx-wx-pay-card__label">${W.escape(row.label || '')}</span>
+        <span class="lhx-wx-pay-card__value">${W.escape(row.value || '')}</span>
+      </div>`).join('');
+  }
+
+  function payLinksHtml(links) {
+    return (links || []).map((link) => {
+      const item = typeof link === 'string' ? { text: link } : link;
+      const desc = item.desc ? `<small>${W.escape(item.desc)}</small>` : '';
+      return `<div class="lhx-wx-pay-card__link">
+        <span class="lhx-wx-pay-card__link-text">${W.escape(item.text || '')}${desc}</span>
+        <span class="lhx-wx-pay-card__chevron">›</span>
+      </div>`;
+    }).join('');
+  }
+
+  function payCardHtml(message) {
+    const extra = message.extra || {};
+    const rows = payRowsHtml(extra.rows);
+    const links = payLinksHtml(extra.links);
+    const tip = extra.tip ? `<div class="lhx-wx-pay-card__tip">${W.escape(extra.tip)}</div>` : '';
+
+    if (message.type === 'pay-receipt') {
+      const merchant = extra.merchant || '';
+      const initial = merchant.slice(0, 1) || '收';
+      return `<div class="lhx-wx-pay-msg">
+        <div class="lhx-wx-pay-card">
+          <div class="lhx-wx-pay-card__merchant">
+            <span class="lhx-wx-pay-icon lhx-wx-pay-icon--orange">${W.escape(initial)}</span>
+            <span>${W.escape(merchant)}</span>
+          </div>
+          <div class="lhx-wx-pay-card__amount">
+            <span>${W.escape(extra.payMethod || '')}</span>
+            <strong>¥${W.escape(extra.amount || '0.00')}</strong>
+          </div>
+          ${rows}
+          ${links}
+        </div>
+      </div>`;
+    }
+
+    if (message.type === 'pay-service') {
+      const head = extra.app
+        ? `<div class="lhx-wx-pay-card__head">
+             <span class="lhx-wx-pay-icon lhx-wx-pay-icon--green">${W.sprite('spark')}</span>
+             <span>${W.escape(extra.app)}</span>
+           </div>`
+        : '';
+      const title = extra.title ? `<div class="lhx-wx-pay-card__title">${W.escape(extra.title)}</div>` : '';
+      const score = extra.score
+        ? `<div class="lhx-wx-pay-card__row lhx-wx-pay-card__row--link">
+             <span class="lhx-wx-pay-card__label">我的微信支付分</span>
+             <span class="lhx-wx-pay-card__value lhx-wx-pay-card__value--right">${W.escape(extra.score)} ›</span>
+           </div>`
+        : '';
+      return `<div class="lhx-wx-pay-msg"><div class="lhx-wx-pay-card">${head}${title}${rows}${links}${score}</div></div>`;
+    }
+
+    return `<div class="lhx-wx-pay-msg"><div class="lhx-wx-pay-card">${rows}${tip}${links}</div></div>`;
+  }
+
   function messageHtml(message) {
+    if (String(message.type || '').indexOf('pay-') === 0) return payCardHtml(message);
     const isSelf = message.sender === 'me';
     const avatar = isSelf
       ? selfAvatar
@@ -243,6 +320,10 @@
       const mic = $('wxSearchMic');
       if (mic) mic.addEventListener('click', (event) => { event.preventDefault(); LHX.toast('语音搜索为界面演示功能'); });
     }
+
+    document.querySelectorAll('#wxPayBar [data-pay-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => LHX.toast(`微信支付「${btn.dataset.payTab}」为界面演示功能`));
+    });
 
     const input = $('wxInput');
     const sendBtn = $('wxSend');

@@ -89,13 +89,17 @@
       <button class="lhx-wx-rail__btn" type="button" id="wxRailPhone" title="手机互传">${icon('phone')}</button>
       <button class="lhx-wx-rail__btn" type="button" id="wxRailMenuBtn" title="更多">${icon('more')}</button>
       <div class="lhx-wx-rail__menu" id="wxRailMenu">
-        <button type="button" id="wxRailProfile">${sprite('user')}个人资料</button>
-        <a href="ai.html">${sprite('spark')}AI 助手</a>
-        <a href="discover.html">${icon('moments')}发现</a>
-        <a href="news.html">${icon('read')}公众号</a>
-        <a href="admin/dashboard.html">${sprite('dashboard')}后台管理</a>
+        <button type="button" data-rail-demo="聊天文件">聊天文件</button>
+        <button type="button" data-rail-demo="聊天记录管理">聊天记录管理</button>
+        <button type="button" data-rail-demo="加载历史聊天记录">加载历史聊天记录</button>
+        <button type="button" data-rail-demo="锁定">锁定</button>
+        <button type="button" data-rail-demo="意见反馈">意见反馈</button>
+        <button type="button" data-rail-demo="设置">设置</button>
         <hr>
-        <button type="button" id="wxRailLogout">${sprite('logout')}退出登录</button>
+        <a href="ai.html">AI 助手</a>
+        <a href="admin/dashboard.html">后台管理</a>
+        <hr>
+        <button type="button" id="wxRailLogout">退出登录</button>
       </div>`;
   }
 
@@ -118,13 +122,12 @@
       document.addEventListener('click', () => menu.classList.remove('is-open'));
     }
 
-    const profileMenuBtn = document.getElementById('wxRailProfile');
-    if (profileMenuBtn) {
-      profileMenuBtn.addEventListener('click', () => {
+    document.querySelectorAll('[data-rail-demo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
         menu.classList.remove('is-open');
-        showProfileCard();
+        LHX.toast(`${btn.dataset.railDemo}为界面演示功能`);
       });
-    }
+    });
 
     const logoutBtn = document.getElementById('wxRailLogout');
     if (logoutBtn) {
@@ -163,7 +166,7 @@
     const page = document.body.dataset.page || 'chat';
     const rail = document.getElementById('wxRail');
     const titlebar = document.getElementById('wxTitlebar');
-    if (rail) rail.innerHTML = railHtml(page);
+    if (rail) rail.innerHTML = railHtml(page === 'discover' ? 'moments' : page);
     if (titlebar) titlebar.innerHTML = titlebarHtml();
     bindShell();
     refreshUnread();

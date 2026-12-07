@@ -167,12 +167,12 @@ CREATE INDEX IF NOT EXISTS idx_lhx_mcomments_moment  ON lhx_moment_comments (mom
 
 -- lhx_users：6 条
 INSERT INTO lhx_users (id, username, password, nickname, email, avatar, role, status, created_at) VALUES
-(1, 'admin', '39ab942eb768bb89cb3379200afd8f6a:4baff15faf00e2a39709902bf16ffe6310e7040c849781ecc2b58e0ecdc86ff4e4dc81688b2e74625c68b31b601cb9e42de893e6ac274e0a46149eae311e79d1', '刘恒湘', 'liuhengxiang1021@qq.com', 'images/avatars/avatar-me.jpg', 'admin', 1, '2026-11-17 09:20:00'),
-(2, 'demo', '39ab942eb768bb89cb3379200afd8f6a:4baff15faf00e2a39709902bf16ffe6310e7040c849781ecc2b58e0ecdc86ff4e4dc81688b2e74625c68b31b601cb9e42de893e6ac274e0a46149eae311e79d1', '刘恒湘', 'demo@lhx-weixin.cn', 'images/avatars/avatar-me.jpg', 'user', 1, '2026-11-19 14:10:00'),
-(3, 'xiaolin', '39ab942eb768bb89cb3379200afd8f6a:4baff15faf00e2a39709902bf16ffe6310e7040c849781ecc2b58e0ecdc86ff4e4dc81688b2e74625c68b31b601cb9e42de893e6ac274e0a46149eae311e79d1', '小林同学', 'xiaolin@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-11-21 10:05:00'),
-(4, 'azhe', '39ab942eb768bb89cb3379200afd8f6a:4baff15faf00e2a39709902bf16ffe6310e7040c849781ecc2b58e0ecdc86ff4e4dc81688b2e74625c68b31b601cb9e42de893e6ac274e0a46149eae311e79d1', '阿哲', 'azhe@lhx-weixin.cn', 'images/avatars/avatar-4.svg', 'user', 1, '2026-11-25 16:40:00'),
-(5, 'anran', '39ab942eb768bb89cb3379200afd8f6a:4baff15faf00e2a39709902bf16ffe6310e7040c849781ecc2b58e0ecdc86ff4e4dc81688b2e74625c68b31b601cb9e42de893e6ac274e0a46149eae311e79d1', '安然', 'anran@lhx-weixin.cn', 'images/avatars/avatar-5.svg', 'user', 1, '2026-11-27 11:30:00'),
-(6, 'muzi', '39ab942eb768bb89cb3379200afd8f6a:4baff15faf00e2a39709902bf16ffe6310e7040c849781ecc2b58e0ecdc86ff4e4dc81688b2e74625c68b31b601cb9e42de893e6ac274e0a46149eae311e79d1', '木子', 'muzi@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-12-03 08:55:00');
+(1, 'admin', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '刘恒湘', 'liuhengxiang1021@qq.com', 'images/avatars/avatar-me.jpg', 'admin', 1, '2026-11-17 09:20:00'),
+(2, 'demo', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '刘恒湘', 'demo@lhx-weixin.cn', 'images/avatars/avatar-me.jpg', 'user', 1, '2026-11-19 14:10:00'),
+(3, 'xiaolin', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '小林同学', 'xiaolin@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-11-21 10:05:00'),
+(4, 'azhe', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '阿哲', 'azhe@lhx-weixin.cn', 'images/avatars/avatar-4.svg', 'user', 1, '2026-11-25 16:40:00'),
+(5, 'anran', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '安然', 'anran@lhx-weixin.cn', 'images/avatars/avatar-5.svg', 'user', 1, '2026-11-27 11:30:00'),
+(6, 'muzi', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '木子', 'muzi@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-12-03 08:55:00');
 
 -- lhx_categories：4 条
 INSERT INTO lhx_categories (id, name, slug, description, sort, created_at) VALUES
@@ -262,7 +262,7 @@ INSERT INTO lhx_conversations (id, owner_id, contact_id, last_message, last_time
 (4, 2, 4, '王小雨：那我负责接口和数据库。', '2026-12-03 12:38:00', 1, 0, 1, '2026-11-01 10:00:00'),
 (5, 2, 5, '李思远：我差 0.5 分，下午去问下辅导员。', '2026-12-03 12:30:00', 0, 0, 0, '2026-11-01 10:00:00'),
 (6, 2, 6, '中国移动：您本月流量已使用 80%', '2026-12-03 11:28:00', 0, 0, 0, '2026-11-01 10:00:00'),
-(7, 2, 7, '已支付 ¥10.80', '2026-12-03 11:28:00', 0, 0, 0, '2026-11-01 10:00:00'),
+(7, 2, 7, '零钱提现成功 ¥1,000.00', '2026-12-06 17:29:00', 0, 0, 0, '2026-11-01 10:00:00'),
 (8, 2, 8, '[聊天记录]', '2026-12-03 10:14:00', 0, 1, 0, '2026-11-01 10:00:00'),
 (9, 2, 9, '晚安啦', '2026-12-02 21:34:00', 0, 0, 0, '2026-11-01 10:00:00'),
 (10, 2, 10, '好的，谢谢', '2026-12-03 09:45:00', 0, 0, 0, '2026-11-01 10:00:00'),
@@ -274,7 +274,7 @@ INSERT INTO lhx_conversations (id, owner_id, contact_id, last_message, last_time
 (16, 2, 21, '阿哲：下次一起去拍', '2026-12-03 13:45:00', 5, 0, 1, '2026-11-01 10:00:00'),
 (17, 2, 22, '小林：周六晚八点线上讨论', '2026-12-03 14:07:00', 0, 0, 0, '2026-11-01 10:00:00');
 
--- lhx_messages：58 条
+-- lhx_messages：61 条
 INSERT INTO lhx_messages (id, conversation_id, sender, sender_name, sender_avatar, content_type, content, extra, created_at) VALUES
 (1, 1, 'other', NULL, NULL, 'text', '在吗？刚看到你发的朋友圈，那张后山的照片拍得真好看', NULL, '2026-12-03 13:58:00'),
 (2, 1, 'me', NULL, NULL, 'text', '哈哈谢谢，下午光线刚好', NULL, '2026-12-03 14:01:00'),
@@ -303,37 +303,40 @@ INSERT INTO lhx_messages (id, conversation_id, sender, sender_name, sender_avata
 (25, 5, 'other', '李思远', 'images/avatars/avatar-10.svg', 'text', '我差 0.5 分，下午去问下辅导员。', NULL, '2026-12-03 12:30:00'),
 (26, 6, 'other', NULL, NULL, 'text', '美团钱包：您有一笔支付成功提醒，金额 ¥23.50。', NULL, '2026-12-03 11:20:00'),
 (27, 6, 'other', NULL, NULL, 'text', '中国移动：您本月流量已使用 80%，剩余 4.2GB。', NULL, '2026-12-03 11:28:00'),
-(28, 7, 'other', NULL, NULL, 'text', '微信支付凭证', NULL, '2026-12-03 11:28:00'),
-(29, 7, 'other', NULL, NULL, 'text', '已支付 ¥10.80', NULL, '2026-12-03 11:28:00'),
-(30, 7, 'other', NULL, NULL, 'text', '收款方：瑞幸咖啡（大连软件园店）', NULL, '2026-12-03 11:28:00'),
-(31, 8, 'me', NULL, NULL, 'file', '高级网页设计I-项目指导书.pdf', '{"name":"高级网页设计I-项目指导书.pdf","size":"2.4 MB"}', '2026-12-03 10:02:00'),
-(32, 8, 'me', NULL, NULL, 'file', '微信客户端-参考截图.png', '{"name":"微信客户端-参考截图.png","size":"1.1 MB"}', '2026-12-03 10:05:00'),
-(33, 8, 'me', NULL, NULL, 'image', 'images/chat/chat-1.jpg', '{"w":385,"h":900}', '2026-12-03 10:08:00'),
-(34, 8, 'me', NULL, NULL, 'text', '聊天记录已备份到本机', NULL, '2026-12-03 10:14:00'),
-(35, 9, 'other', NULL, NULL, 'text', '今天降温了，记得加衣服', NULL, '2026-12-02 21:10:00'),
-(36, 9, 'me', NULL, NULL, 'text', '知道啦，你也是', NULL, '2026-12-02 21:12:00'),
-(37, 9, 'other', NULL, NULL, 'text', '晚安，早点睡', NULL, '2026-12-02 21:30:00'),
-(38, 9, 'other', NULL, NULL, 'text', '晚安啦', NULL, '2026-12-02 21:34:00'),
-(39, 10, 'other', NULL, NULL, 'text', '你好，我是产品小助手，可以帮你快速了解微信桌面端的新功能。', NULL, '2026-12-03 09:40:00'),
-(40, 10, 'other', NULL, NULL, 'text', '试试问我：怎么把聊天记录迁移到新电脑？', NULL, '2026-12-03 09:41:00'),
-(41, 10, 'me', NULL, NULL, 'text', '好的，谢谢', NULL, '2026-12-03 09:45:00'),
-(42, 11, 'other', NULL, NULL, 'text', '论文初稿我看过了，整体不错', NULL, '2026-12-03 09:12:00'),
-(43, 11, 'me', NULL, NULL, 'text', '谢谢老师，还有哪些地方要改？', NULL, '2026-12-03 09:18:00'),
-(44, 11, 'other', NULL, NULL, 'text', '第三章的案例分析再补两个', NULL, '2026-12-03 09:20:00'),
-(45, 12, 'other', NULL, NULL, 'text', '下午图书馆三楼见？', NULL, '2026-12-03 10:26:00'),
-(46, 12, 'me', NULL, NULL, 'text', '可以，三点左右', NULL, '2026-12-03 10:30:00'),
-(47, 13, 'other', NULL, NULL, 'text', '新版原型我发你邮箱了', NULL, '2026-12-03 11:05:00'),
-(48, 13, 'me', NULL, NULL, 'text', '收到，我下午看', NULL, '2026-12-03 11:08:00'),
-(49, 14, 'other', NULL, NULL, 'text', '周末回家吃饭不？', NULL, '2026-12-03 12:18:00'),
-(50, 14, 'me', NULL, NULL, 'text', '回，周六上午到', NULL, '2026-12-03 12:20:00'),
-(51, 15, 'other', NULL, NULL, 'text', '您的快递已放至菜鸟驿站，取件码 8-2-3021', NULL, '2026-12-03 13:02:00'),
-(52, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'image', 'images/chat/chat-snowman.jpg', '{"w":408,"h":900}', '2026-12-03 13:40:00'),
-(53, 16, 'other', '咕咪', 'images/avatars/avatar-6.svg', 'text', '用的什么镜头？', NULL, '2026-12-03 13:41:00'),
-(54, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'text', '24-70，光圈 8', NULL, '2026-12-03 13:42:00'),
-(55, 16, 'me', NULL, NULL, 'text', '构图真舒服', NULL, '2026-12-03 13:44:00'),
-(56, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'text', '下次一起去拍', NULL, '2026-12-03 13:45:00'),
-(57, 17, 'other', '木子', 'images/avatars/avatar-5.svg', 'text', '本周共读《人类简史》第三章', NULL, '2026-12-03 14:06:00'),
-(58, 17, 'other', '小林', 'images/avatars/avatar-3.svg', 'text', '周六晚八点线上讨论', NULL, '2026-12-03 14:07:00');
+(28, 7, 'other', NULL, NULL, 'pay-receipt', '支付成功', '{"merchant":"清泉包子铺","payMethod":"使用零钱支付","amount":"6.00","rows":[{"label":"交易状态","value":"支付成功，对方已收款"}],"links":["查看交易详情"]}', '2026-12-06 09:42:00'),
+(29, 7, 'other', NULL, NULL, 'pay-notice', '查看交易详情', '{"links":[{"text":"查看交易详情"},{"text":"留言","desc":"可给对方留言复购、咨询"}]}', '2026-12-06 11:40:00'),
+(30, 7, 'other', NULL, NULL, 'pay-service', '「先享后付」服务使用通知', '{"app":"微信支付分","title":"「先享后付」服务使用通知","rows":[{"label":"服务商家","value":"智云悦购"},{"label":"先享服务","value":"先选后付款"},{"label":"付款方式","value":"优先从零钱自动支付"}],"links":["查看服务使用详情"],"score":"632分"}', '2026-12-06 11:43:00'),
+(31, 7, 'other', NULL, NULL, 'pay-receipt', '支付成功', '{"merchant":"智云食品","payMethod":"通过零钱扣款","amount":"3.00","rows":[{"label":"扣款服务","value":"智云悦购"},{"label":"扣款内容","value":"先享后付"}],"links":["查看订单详情"]}', '2026-12-06 11:44:00'),
+(32, 7, 'other', NULL, NULL, 'pay-notice', '零钱提现成功', '{"rows":[{"label":"提现银行","value":"建设银行(4131)"},{"label":"提现时间","value":"2026-12-06 17:28:57"},{"label":"到账时间","value":"2026-12-06 17:28:57"},{"label":"备注","value":"如有银行入账结果等问题，轻触消息可查看详情和联系银行客服等"}],"tip":"本次提现服务费 ¥0.05 已全免","links":[{"text":"查看此银行卡余额"},{"text":"提现笔笔省","desc":"领取提现免费券"}]}', '2026-12-06 17:28:57'),
+(33, 7, 'other', NULL, NULL, 'pay-service', '本次提现服务费全免', '{"title":"本次提现服务费全免","rows":[{"label":"活动","value":"提现服务费免单"},{"label":"详情","value":"¥0.05 提现服务费已全部免除"}],"links":["去节省更多提现服务费"]}', '2026-12-06 17:29:00'),
+(34, 8, 'me', NULL, NULL, 'file', '高级网页设计I-项目指导书.pdf', '{"name":"高级网页设计I-项目指导书.pdf","size":"2.4 MB"}', '2026-12-03 10:02:00'),
+(35, 8, 'me', NULL, NULL, 'file', '微信客户端-参考截图.png', '{"name":"微信客户端-参考截图.png","size":"1.1 MB"}', '2026-12-03 10:05:00'),
+(36, 8, 'me', NULL, NULL, 'image', 'images/chat/chat-1.jpg', '{"w":385,"h":900}', '2026-12-03 10:08:00'),
+(37, 8, 'me', NULL, NULL, 'text', '聊天记录已备份到本机', NULL, '2026-12-03 10:14:00'),
+(38, 9, 'other', NULL, NULL, 'text', '今天降温了，记得加衣服', NULL, '2026-12-02 21:10:00'),
+(39, 9, 'me', NULL, NULL, 'text', '知道啦，你也是', NULL, '2026-12-02 21:12:00'),
+(40, 9, 'other', NULL, NULL, 'text', '晚安，早点睡', NULL, '2026-12-02 21:30:00'),
+(41, 9, 'other', NULL, NULL, 'text', '晚安啦', NULL, '2026-12-02 21:34:00'),
+(42, 10, 'other', NULL, NULL, 'text', '你好，我是产品小助手，可以帮你快速了解微信桌面端的新功能。', NULL, '2026-12-03 09:40:00'),
+(43, 10, 'other', NULL, NULL, 'text', '试试问我：怎么把聊天记录迁移到新电脑？', NULL, '2026-12-03 09:41:00'),
+(44, 10, 'me', NULL, NULL, 'text', '好的，谢谢', NULL, '2026-12-03 09:45:00'),
+(45, 11, 'other', NULL, NULL, 'text', '论文初稿我看过了，整体不错', NULL, '2026-12-03 09:12:00'),
+(46, 11, 'me', NULL, NULL, 'text', '谢谢老师，还有哪些地方要改？', NULL, '2026-12-03 09:18:00'),
+(47, 11, 'other', NULL, NULL, 'text', '第三章的案例分析再补两个', NULL, '2026-12-03 09:20:00'),
+(48, 12, 'other', NULL, NULL, 'text', '下午图书馆三楼见？', NULL, '2026-12-03 10:26:00'),
+(49, 12, 'me', NULL, NULL, 'text', '可以，三点左右', NULL, '2026-12-03 10:30:00'),
+(50, 13, 'other', NULL, NULL, 'text', '新版原型我发你邮箱了', NULL, '2026-12-03 11:05:00'),
+(51, 13, 'me', NULL, NULL, 'text', '收到，我下午看', NULL, '2026-12-03 11:08:00'),
+(52, 14, 'other', NULL, NULL, 'text', '周末回家吃饭不？', NULL, '2026-12-03 12:18:00'),
+(53, 14, 'me', NULL, NULL, 'text', '回，周六上午到', NULL, '2026-12-03 12:20:00'),
+(54, 15, 'other', NULL, NULL, 'text', '您的快递已放至菜鸟驿站，取件码 8-2-3021', NULL, '2026-12-03 13:02:00'),
+(55, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'image', 'images/chat/chat-snowman.jpg', '{"w":408,"h":900}', '2026-12-03 13:40:00'),
+(56, 16, 'other', '咕咪', 'images/avatars/avatar-6.svg', 'text', '用的什么镜头？', NULL, '2026-12-03 13:41:00'),
+(57, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'text', '24-70，光圈 8', NULL, '2026-12-03 13:42:00'),
+(58, 16, 'me', NULL, NULL, 'text', '构图真舒服', NULL, '2026-12-03 13:44:00'),
+(59, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'text', '下次一起去拍', NULL, '2026-12-03 13:45:00'),
+(60, 17, 'other', '木子', 'images/avatars/avatar-5.svg', 'text', '本周共读《人类简史》第三章', NULL, '2026-12-03 14:06:00'),
+(61, 17, 'other', '小林', 'images/avatars/avatar-3.svg', 'text', '周六晚八点线上讨论', NULL, '2026-12-03 14:07:00');
 
 -- lhx_moments：6 条
 INSERT INTO lhx_moments (id, user_id, content, images, location, created_at) VALUES

@@ -1313,8 +1313,8 @@ body.lhx-wx {
 .lhx-wx-menu__item.is-active .lhx-wx-icon { color: #fff; }
 .lhx-wx-menu__item--video .lhx-wx-icon { color: #f5a623; }
 .lhx-wx-menu__item--search .lhx-wx-icon { color: #fa5151; }
-.lhx-wx-menu__item--game .lhx-wx-icon { color: #2f7ef7; }
-.lhx-wx-menu__item--mini .lhx-wx-icon { color: #8b5cf6; }
+.lhx-wx-menu__item--game .lhx-wx-icon { color: #f5a623; }
+.lhx-wx-menu__item--mini .lhx-wx-icon { color: #5a7cff; }
 .lhx-wx-menu__foot { margin-top: auto; padding: 14px 18px; font-size: 11.5px; color: #b2b2b2; }
 
 /* 朋友圈 */
@@ -1478,6 +1478,254 @@ body.lhx-wx {
 .lhx-sou.is-searching .lhx-sou__trend { display: none; }
 .lhx-sou.is-searching .lhx-sou__center { margin-top: 24px; }
 .lhx-sou.is-searching .lhx-sou__tabs { margin-bottom: 24px; }
+
+/* ==================== 18. 发现页（真实布局） ==================== */
+.lhx-wx-discover-nav { padding-top: 8px; }
+.lhx-wx-discover-nav .lhx-wx-menu__item { padding: 11px 18px; font-size: 14px; }
+.lhx-wx-discover-nav .lhx-wx-menu__item .lhx-wx-icon { width: 19px; height: 19px; }
+.lhx-wx-discover-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  background: #fff;
+}
+.lhx-wx-discover-view { display: none; min-height: 100%; }
+.lhx-wx-discover-view.is-active { display: flex; flex-direction: column; }
+.lhx-wx-searchview { width: 100%; }
+
+/* 搜一搜落地页 */
+.lhx-wx-searchview { max-width: 520px; margin: 0 auto; padding: 84px 24px 60px; }
+.lhx-wx-searchview__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #e64340;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.lhx-wx-searchview__logo .lhx-wx-icon { width: 30px; height: 30px; color: #e64340; }
+.lhx-wx-searchview__form { margin-top: 26px; }
+.lhx-wx-searchview__box {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 4px 0 12px;
+  border: 1px solid #07c160;
+  border-radius: 4px;
+  background: #fff;
+}
+.lhx-wx-searchview__box .lhx-wx-icon { width: 17px; height: 17px; color: #b2b2b2; flex: none; }
+.lhx-wx-searchview__box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+.lhx-wx-searchview__box button {
+  flex: none;
+  height: 32px;
+  padding: 0 20px;
+  border-radius: 3px;
+  background: #07c160;
+  color: #fff;
+  font-size: 13.5px;
+}
+.lhx-wx-searchview__box button:hover { background: #06ad56; }
+.lhx-wx-searchview__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+.lhx-wx-searchview__tabs button { color: #9a9a9a; font-size: 12.5px; }
+.lhx-wx-searchview__tabs button:hover { color: #07c160; }
+.lhx-wx-searchview__tabs button.is-active { color: #191919; font-weight: 600; }
+.lhx-wx-searchview__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 48px 0 18px;
+  color: #b2b2b2;
+  font-size: 12px;
+}
+.lhx-wx-searchview__divider::before,
+.lhx-wx-searchview__divider::after { content: ""; flex: 1; height: 1px; background: #ededed; }
+.lhx-wx-searchview__hot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.lhx-wx-searchview__hot button {
+  text-align: left;
+  font-size: 12.5px;
+  color: #7a7a7a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lhx-wx-searchview__hot button:hover { color: #07c160; }
+
+/* 视频号 / 游戏 / 小程序演示 */
+.lhx-wx-discover-demo {
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 24px;
+  text-align: center;
+  color: #333;
+}
+.lhx-wx-discover-demo h2 { font-size: 20px; font-weight: 600; }
+.lhx-wx-discover-demo p { font-size: 13px; color: #9a9a9a; }
+.lhx-wx-discover-demo small { font-size: 12px; color: #b2b2b2; }
+.lhx-wx-discover-demo__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #07c160;
+}
+.lhx-wx-discover-demo__icon--orange { background: #f5a623; }
+.lhx-wx-discover-demo__icon--blue { background: #5a7cff; }
+.lhx-wx-discover-demo__icon .lhx-wx-icon { width: 34px; height: 34px; }
+.lhx-wx-discover-demo__chips { display: flex; gap: 8px; margin-top: 14px; }
+.lhx-wx-discover-demo__chips span {
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: #f5f5f5;
+  color: #7a7a7a;
+  font-size: 12px;
+}
+.lhx-wx-discover-demo--video { background: #1f1f1f; color: #fff; }
+.lhx-wx-discover-demo__player { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.lhx-wx-discover-demo__play {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.lhx-wx-discover-demo__play::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+.lhx-wx-discover-demo--video p,
+.lhx-wx-discover-demo--video small { color: rgba(255, 255, 255, 0.6); }
+
+/* ==================== 19. 左下角更多菜单（真实样式） ==================== */
+.lhx-wx-rail__menu { width: 170px; padding: 7px 6px; border-radius: 6px; }
+.lhx-wx-rail__menu a,
+.lhx-wx-rail__menu button {
+  justify-content: flex-start;
+  padding: 10px 13px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #191919;
+  line-height: 1.2;
+}
+.lhx-wx-rail__menu a:hover,
+.lhx-wx-rail__menu button:hover { background: #07c160; color: #fff; }
+.lhx-wx-rail__menu hr { margin: 6px 4px; }
+
+/* ==================== 20. 微信支付会话 ==================== */
+.lhx-wx-paybar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 12px;
+  background: #f7f7f7;
+  border-top: 1px solid #e9e9e9;
+}
+.lhx-wx-paybar > button { flex: 1; max-width: 240px; height: 56px; font-size: 13.5px; color: #333; }
+.lhx-wx-paybar > button:hover { color: #07c160; }
+.lhx-wx-paybar .lhx-wx-paybar__help {
+  flex: none;
+  width: 32px;
+  max-width: none;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  color: #9a9a9a;
+  font-size: 14px;
+}
+.lhx-wx-paybar .lhx-wx-paybar__help:hover { color: #07c160; border-color: #07c160; }
+
+.lhx-wx-pay-msg { display: flex; justify-content: center; margin: 18px 0; }
+.lhx-wx-pay-card {
+  width: min(470px, 82%);
+  padding: 2px 0;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  color: #191919;
+  font-size: 13px;
+}
+.lhx-wx-pay-card__head { display: flex; align-items: center; gap: 8px; padding: 14px 18px 0; font-size: 13.5px; }
+.lhx-wx-pay-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  flex: none;
+}
+.lhx-wx-pay-icon--green { background: #07c160; }
+.lhx-wx-pay-icon--green .lhx-wx-icon { width: 15px; height: 15px; }
+.lhx-wx-pay-icon--orange { background: #f5a623; font-size: 12px; font-weight: 600; }
+.lhx-wx-pay-card__title { padding: 12px 18px 2px; font-size: 14px; font-weight: 600; }
+.lhx-wx-pay-card__row { display: flex; gap: 14px; padding: 9px 18px; line-height: 1.55; }
+.lhx-wx-pay-card__row:first-child { padding-top: 14px; }
+.lhx-wx-pay-card__label { flex: none; width: 62px; color: #9a9a9a; }
+.lhx-wx-pay-card__value { flex: 1; min-width: 0; word-break: break-word; }
+.lhx-wx-pay-card__value--right { text-align: right; }
+.lhx-wx-pay-card__row--link { align-items: center; border-top: 1px solid #f2f2f2; }
+.lhx-wx-pay-card__row--link .lhx-wx-pay-card__label { width: auto; white-space: nowrap; }
+.lhx-wx-pay-card__tip { padding: 10px 18px; color: #f5a623; font-size: 12.5px; }
+.lhx-wx-pay-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  border-top: 1px solid #f2f2f2;
+  cursor: pointer;
+}
+.lhx-wx-pay-card__link:hover { background: #fafafa; }
+.lhx-wx-pay-card__link-text { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.lhx-wx-pay-card__link-text small { color: #9a9a9a; font-size: 12px; }
+.lhx-wx-pay-card__chevron { color: #b2b2b2; font-size: 16px; }
+.lhx-wx-pay-card__merchant { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 18px 4px; font-size: 13.5px; }
+.lhx-wx-pay-card__amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px 16px;
+  color: #9a9a9a;
+  font-size: 12px;
+}
+.lhx-wx-pay-card__amount strong { color: #191919; font-size: 30px; font-weight: 500; letter-spacing: 0.5px; }
 
 /* 搜一搜官方图标 */
 .lhx-sou__mark { width: 24px; height: 24px; border-radius: 0; background: none; object-fit: contain; }
