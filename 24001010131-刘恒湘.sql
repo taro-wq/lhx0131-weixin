@@ -167,12 +167,12 @@ CREATE INDEX IF NOT EXISTS idx_lhx_mcomments_moment  ON lhx_moment_comments (mom
 
 -- lhx_users：6 条
 INSERT INTO lhx_users (id, username, password, nickname, email, avatar, role, status, created_at) VALUES
-(1, 'admin', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '刘恒湘', 'liuhengxiang1021@qq.com', 'images/avatars/avatar-me.jpg', 'admin', 1, '2026-11-17 09:20:00'),
-(2, 'demo', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '刘恒湘', 'demo@lhx-weixin.cn', 'images/avatars/avatar-me.jpg', 'user', 1, '2026-11-19 14:10:00'),
-(3, 'xiaolin', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '小林同学', 'xiaolin@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-11-21 10:05:00'),
-(4, 'azhe', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '阿哲', 'azhe@lhx-weixin.cn', 'images/avatars/avatar-4.svg', 'user', 1, '2026-11-25 16:40:00'),
-(5, 'anran', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '安然', 'anran@lhx-weixin.cn', 'images/avatars/avatar-5.svg', 'user', 1, '2026-11-27 11:30:00'),
-(6, 'muzi', '671cbc246c588d792b5cea5f8c7a7e7e:ef0d83027027ae833b21c452e8d05e3a22929a11ae26e203df5da4f8ed4553b79533be8db17433c1a2b6d7803c9fb811d9307c9c909b8d15c84e9677da3cc45e', '木子', 'muzi@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-12-03 08:55:00');
+(1, 'admin', '5530451db70ffd0f2166df6df4673000:d6b33208b5e7a13e265c64c028789f344f51dde64b3d11bd6649d1e59ea60eb51a5b94afe5066faf5d599ee20191453982d5424f12aa5480b1137f03f9b8c103', '刘恒湘', 'liuhengxiang1021@qq.com', 'images/avatars/avatar-me.jpg', 'admin', 1, '2026-11-17 09:20:00'),
+(2, 'demo', '5530451db70ffd0f2166df6df4673000:d6b33208b5e7a13e265c64c028789f344f51dde64b3d11bd6649d1e59ea60eb51a5b94afe5066faf5d599ee20191453982d5424f12aa5480b1137f03f9b8c103', '刘恒湘', 'demo@lhx-weixin.cn', 'images/avatars/avatar-me.jpg', 'user', 1, '2026-11-19 14:10:00'),
+(3, 'xiaolin', '5530451db70ffd0f2166df6df4673000:d6b33208b5e7a13e265c64c028789f344f51dde64b3d11bd6649d1e59ea60eb51a5b94afe5066faf5d599ee20191453982d5424f12aa5480b1137f03f9b8c103', '小林同学', 'xiaolin@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-11-21 10:05:00'),
+(4, 'azhe', '5530451db70ffd0f2166df6df4673000:d6b33208b5e7a13e265c64c028789f344f51dde64b3d11bd6649d1e59ea60eb51a5b94afe5066faf5d599ee20191453982d5424f12aa5480b1137f03f9b8c103', '阿哲', 'azhe@lhx-weixin.cn', 'images/avatars/avatar-4.svg', 'user', 1, '2026-11-25 16:40:00'),
+(5, 'anran', '5530451db70ffd0f2166df6df4673000:d6b33208b5e7a13e265c64c028789f344f51dde64b3d11bd6649d1e59ea60eb51a5b94afe5066faf5d599ee20191453982d5424f12aa5480b1137f03f9b8c103', '安然', 'anran@lhx-weixin.cn', 'images/avatars/avatar-5.svg', 'user', 1, '2026-11-27 11:30:00'),
+(6, 'muzi', '5530451db70ffd0f2166df6df4673000:d6b33208b5e7a13e265c64c028789f344f51dde64b3d11bd6649d1e59ea60eb51a5b94afe5066faf5d599ee20191453982d5424f12aa5480b1137f03f9b8c103', '木子', 'muzi@lhx-weixin.cn', 'images/avatars/avatar-3.svg', 'user', 1, '2026-12-03 08:55:00');
 
 -- lhx_categories：4 条
 INSERT INTO lhx_categories (id, name, slug, description, sort, created_at) VALUES
@@ -239,15 +239,15 @@ INSERT INTO lhx_contacts (id, owner_id, wechat_id, nickname, remark, avatar, kin
 (6, 2, 'service_account', '服务号', NULL, 'images/avatars/official-2.svg', 'official', 0, NULL, NULL, NULL, NULL, NULL, 'F', 0, '2026-11-01 10:00:00'),
 (7, 2, 'wxpay', '微信支付', NULL, 'images/avatars/pay.svg', 'official', 0, NULL, NULL, NULL, NULL, NULL, 'W', 0, '2026-11-01 10:00:00'),
 (8, 2, 'filehelper', '文件传输助手', NULL, 'images/avatars/helper.svg', 'helper', 0, NULL, NULL, NULL, NULL, NULL, 'W', 0, '2026-11-01 10:00:00'),
-(9, 2, 'baobao_1111', '宝～', '宝～', 'images/avatars/avatar-7.svg', 'person', 0, '辽宁 大连', '慢慢来，比较快。', '139 0013 9000', 'bao@lhx-weixin.cn', '好友', 'B', 1, '2026-11-01 10:00:00'),
-(10, 2, 'product_helper', '产品小助手', NULL, 'images/avatars/avatar-8.svg', 'person', 0, '广东 深圳', '有问题随时找我。', NULL, 'helper@lhx-weixin.cn', '工作', 'C', 0, '2026-11-01 10:00:00'),
-(11, 2, 'zhangming_92', '张明', NULL, 'images/avatars/avatar-9.svg', 'person', 0, '辽宁 沈阳', '代码写得少，bug 就少。', '137 0013 7000', 'zhangming@lhx-weixin.cn', '同学', 'Z', 0, '2026-11-01 10:00:00'),
-(12, 2, 'lisiyuan_l', '李思远', NULL, 'images/avatars/avatar-10.svg', 'person', 0, '吉林 长春', '今天也要早睡。', NULL, 'lisiyuan@lhx-weixin.cn', '同学', 'L', 0, '2026-11-01 10:00:00'),
-(13, 2, 'wangxiaoyu_w', '王小雨', NULL, 'images/avatars/avatar-11.svg', 'person', 0, '山东 青岛', '认真生活，认真写代码。', NULL, 'wangxiaoyu@lhx-weixin.cn', '同学,项目', 'W', 0, '2026-11-01 10:00:00'),
+(9, 2, 'baobao_1111', '宝～', '宝～', 'images/avatars/avatar-bao.jpg', 'person', 0, '辽宁 大连', '慢慢来，比较快。', '139 0013 9000', 'bao@lhx-weixin.cn', '好友', 'B', 1, '2026-11-01 10:00:00'),
+(10, 2, 'product_helper', '产品小助手', NULL, 'images/avatars/avatar-bot.jpg', 'person', 0, '广东 深圳', '有问题随时找我。', NULL, 'helper@lhx-weixin.cn', '工作', 'C', 0, '2026-11-01 10:00:00'),
+(11, 2, 'zhangming_92', '张明', NULL, 'images/avatars/avatar-zhangming.jpg', 'person', 0, '辽宁 沈阳', '代码写得少，bug 就少。', '137 0013 7000', 'zhangming@lhx-weixin.cn', '同学', 'Z', 0, '2026-11-01 10:00:00'),
+(12, 2, 'lisiyuan_l', '李思远', NULL, 'images/avatars/avatar-lisiyuan.jpg', 'person', 0, '吉林 长春', '今天也要早睡。', NULL, 'lisiyuan@lhx-weixin.cn', '同学', 'L', 0, '2026-11-01 10:00:00'),
+(13, 2, 'wangxiaoyu_w', '王小雨', NULL, 'images/avatars/avatar-wangxiaoyu.jpg', 'person', 0, '山东 青岛', '认真生活，认真写代码。', NULL, 'wangxiaoyu@lhx-weixin.cn', '同学,项目', 'W', 0, '2026-11-01 10:00:00'),
 (14, 2, 'chengong_dev', '陈工', '陈工', 'images/avatars/avatar-12.svg', 'person', 0, '北京 海淀', '先把接口文档写清楚。', '136 0013 6000', 'chengong@lhx-weixin.cn', '项目,前端', 'C', 0, '2026-11-01 10:00:00'),
-(15, 2, 'mama_family', '妈妈', '妈妈', 'images/avatars/avatar-13.svg', 'person', 0, '辽宁 大连', '好好吃饭，早点睡觉。', '135 0013 5000', NULL, '家人', 'M', 1, '2026-11-01 10:00:00'),
-(16, 2, 'teacher_wang', '王老师', '王老师', 'images/avatars/avatar-1.svg', 'person', 0, '辽宁 大连', '认真做事，踏实做人。', NULL, 'wang@lhx-weixin.cn', '老师', 'W', 1, '2026-11-01 10:00:00'),
-(17, 2, 'li_student', '李同学', '李同学', 'images/avatars/avatar-2.svg', 'person', 0, '辽宁 沈阳', '图书馆常驻选手。', NULL, NULL, '同学', 'L', 0, '2026-11-01 10:00:00'),
+(15, 2, 'mama_family', '妈妈', '妈妈', 'images/avatars/avatar-mama.jpg', 'person', 0, '辽宁 大连', '好好吃饭，早点睡觉。', '135 0013 5000', NULL, '家人', 'M', 1, '2026-11-01 10:00:00'),
+(16, 2, 'teacher_wang', '王老师', '王老师', 'images/avatars/avatar-teacher.jpg', 'person', 0, '辽宁 大连', '认真做事，踏实做人。', NULL, 'wang@lhx-weixin.cn', '老师', 'W', 1, '2026-11-01 10:00:00'),
+(17, 2, 'li_student', '李同学', '李同学', 'images/avatars/avatar-lixuesheng.jpg', 'person', 0, '辽宁 沈阳', '图书馆常驻选手。', NULL, NULL, '同学', 'L', 0, '2026-11-01 10:00:00'),
 (18, 2, 'zhou_pm', '周产品', '周产品', 'images/avatars/avatar-3.svg', 'person', 0, '北京 朝阳', '需求先对齐，再动手。', '133 0013 3000', 'zhou@lhx-weixin.cn', '工作,产品', 'Z', 0, '2026-11-01 10:00:00'),
 (19, 2, 'brother_ge', '哥哥', '哥哥', 'images/avatars/avatar-brother.jpg', 'person', 0, '山东 济南', '常回家看看。', '132 0013 2000', NULL, '家人', 'G', 0, '2026-11-01 10:00:00'),
 (20, 2, 'courier_dl', '快递小哥', '快递小哥', 'images/avatars/avatar-5.svg', 'person', 0, '辽宁 大连', '您的快递正在派送中。', '131 0013 1000', NULL, NULL, 'K', 0, '2026-11-01 10:00:00'),
@@ -288,19 +288,19 @@ INSERT INTO lhx_messages (id, conversation_id, sender, sender_name, sender_avata
 (10, 1, 'me', NULL, NULL, 'text', '我现在腰开始疼了', NULL, '2026-12-03 14:28:00'),
 (11, 2, 'other', '辅导员-李老师', 'images/avatars/avatar-12.svg', 'text', '各位同学，本周五前把课程设计初稿交到学习通，注意格式统一。', NULL, '2026-12-03 13:36:00'),
 (12, 2, 'other', '陈工', 'images/avatars/avatar-12.svg', 'text', '收到', NULL, '2026-12-03 13:38:00'),
-(13, 2, 'other', '王小雨', 'images/avatars/avatar-11.svg', 'text', '请问初稿需要包含数据库设计吗？', NULL, '2026-12-03 13:52:00'),
+(13, 2, 'other', '王小雨', 'images/avatars/avatar-wangxiaoyu.jpg', 'text', '请问初稿需要包含数据库设计吗？', NULL, '2026-12-03 13:52:00'),
 (14, 2, 'other', '辅导员-李老师', 'images/avatars/avatar-12.svg', 'text', '需要，E-R 图和建表语句一并放进去。', NULL, '2026-12-03 13:55:00'),
-(15, 2, 'other', '李思远', 'images/avatars/avatar-10.svg', 'text', '好的老师', NULL, '2026-12-03 14:14:00'),
+(15, 2, 'other', '李思远', 'images/avatars/avatar-lisiyuan.jpg', 'text', '好的老师', NULL, '2026-12-03 14:14:00'),
 (16, 3, 'other', NULL, NULL, 'text', '你关注的公众号更新了 2 篇文章', NULL, '2026-12-03 14:00:00'),
 (17, 3, 'other', NULL, NULL, 'link', '微信 4.2.1 for Windows 全新发布', '{"articleId":1,"title":"微信 4.2.1 for Windows 全新发布","summary":"本次更新优化了聊天记录检索速度，新增截图快捷编辑入口。","cover":"images/covers/cover-1.svg"}', '2026-12-03 14:03:00'),
 (18, 3, 'other', NULL, NULL, 'link', '五个被忽略的微信存储清理技巧', '{"articleId":16,"title":"五个被忽略的微信存储清理技巧","summary":"从聊天附件到小程序缓存，系统性地释放手机空间。","cover":"images/covers/cover-4.svg"}', '2026-12-03 14:03:00'),
 (19, 4, 'other', '班长 umko', 'images/avatars/avatar-8.svg', 'text', '期末大作业的分组名单我发群里了，大家看一下有没有遗漏。', NULL, '2026-12-03 12:20:00'),
 (20, 4, 'other', '陈工', 'images/avatars/avatar-12.svg', 'text', '我们组三个人，选题是校园二手交易小程序。', NULL, '2026-12-03 12:26:00'),
 (21, 4, 'me', NULL, NULL, 'text', '可以，我做前端。', NULL, '2026-12-03 12:30:00'),
-(22, 4, 'other', '王小雨', 'images/avatars/avatar-11.svg', 'text', '那我负责接口和数据库。', NULL, '2026-12-03 12:38:00'),
+(22, 4, 'other', '王小雨', 'images/avatars/avatar-wangxiaoyu.jpg', 'text', '那我负责接口和数据库。', NULL, '2026-12-03 12:38:00'),
 (23, 5, 'other', '葛聪慧', 'images/avatars/avatar-6.svg', 'text', '素质学分没够的同学记得去补，截止到这周五。', NULL, '2026-12-03 10:28:00'),
-(24, 5, 'other', '张明', 'images/avatars/avatar-9.svg', 'text', '收到，感谢提醒', NULL, '2026-12-03 10:31:00'),
-(25, 5, 'other', '李思远', 'images/avatars/avatar-10.svg', 'text', '我差 0.5 分，下午去问下辅导员。', NULL, '2026-12-03 12:30:00'),
+(24, 5, 'other', '张明', 'images/avatars/avatar-zhangming.jpg', 'text', '收到，感谢提醒', NULL, '2026-12-03 10:31:00'),
+(25, 5, 'other', '李思远', 'images/avatars/avatar-lisiyuan.jpg', 'text', '我差 0.5 分，下午去问下辅导员。', NULL, '2026-12-03 12:30:00'),
 (26, 6, 'other', NULL, NULL, 'text', '美团钱包：您有一笔支付成功提醒，金额 ¥23.50。', NULL, '2026-12-03 11:20:00'),
 (27, 6, 'other', NULL, NULL, 'text', '中国移动：您本月流量已使用 80%，剩余 4.2GB。', NULL, '2026-12-03 11:28:00'),
 (28, 7, 'other', NULL, NULL, 'pay-receipt', '支付成功', '{"merchant":"清泉包子铺","payMethod":"使用零钱支付","amount":"6.00","rows":[{"label":"交易状态","value":"支付成功，对方已收款"}],"links":["查看交易详情"]}', '2026-12-06 09:42:00'),
@@ -331,7 +331,7 @@ INSERT INTO lhx_messages (id, conversation_id, sender, sender_name, sender_avata
 (53, 14, 'me', NULL, NULL, 'text', '回，周六上午到', NULL, '2026-12-03 12:20:00'),
 (54, 15, 'other', NULL, NULL, 'text', '您的快递已放至菜鸟驿站，取件码 8-2-3021', NULL, '2026-12-03 13:02:00'),
 (55, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'image', 'images/chat/chat-snowman.jpg', '{"w":408,"h":900}', '2026-12-03 13:40:00'),
-(56, 16, 'other', '咕咪', 'images/avatars/avatar-6.svg', 'text', '用的什么镜头？', NULL, '2026-12-03 13:41:00'),
+(56, 16, 'other', '咕咪', 'images/avatars/avatar-gumi.jpg', 'text', '用的什么镜头？', NULL, '2026-12-03 13:41:00'),
 (57, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'text', '24-70，光圈 8', NULL, '2026-12-03 13:42:00'),
 (58, 16, 'me', NULL, NULL, 'text', '构图真舒服', NULL, '2026-12-03 13:44:00'),
 (59, 16, 'other', '阿哲', 'images/avatars/avatar-9.svg', 'text', '下次一起去拍', NULL, '2026-12-03 13:45:00'),
@@ -340,11 +340,11 @@ INSERT INTO lhx_messages (id, conversation_id, sender, sender_name, sender_avata
 
 -- lhx_moments：6 条
 INSERT INTO lhx_moments (id, user_id, content, images, location, created_at) VALUES
-(1, 3, '期末周的第一杯咖啡，续命成功。', 'images/moments/m-3.svg', '大连 · 东软信息学院', '2026-12-03 09:12:00'),
-(2, 2, '后山的秋天，随手一拍都是壁纸。', 'images/moments/m-1.svg,images/moments/m-2.svg,images/moments/m-4.svg', '大连 · 软件园', '2026-12-02 17:40:00'),
+(1, 3, '期末周的第一杯咖啡，续命成功。', 'images/moments/m-coffee.jpg', '大连 · 东软信息学院', '2026-12-03 09:12:00'),
+(2, 2, '后山的秋天，随手一拍都是壁纸。', 'images/moments/m-hill-1.jpg,images/moments/m-hill-2.jpg,images/moments/m-hill-3.jpg', '大连 · 软件园', '2026-12-02 17:40:00'),
 (3, 4, '跑完五公里，风有点凉，但很爽。', NULL, '大连 · 星海广场', '2026-12-02 07:20:00'),
-(4, 5, '第一次做巴斯克，卖相还过得去吧？', 'images/moments/m-5.svg', '家里', '2026-11-28 20:05:00'),
-(5, 6, '把收藏夹按主题重新整理了一遍，世界清静了。', 'images/moments/m-6.svg', NULL, '2026-11-27 22:10:00'),
+(4, 5, '第一次做巴斯克，卖相还过得去吧？', 'images/moments/m-basque.jpg', '家里', '2026-11-28 20:05:00'),
+(5, 6, '把收藏夹按主题重新整理了一遍，世界清静了。', 'images/moments/m-favorites.jpg', NULL, '2026-11-27 22:10:00'),
 (6, 2, '用原生 JS 把聊天窗口写完了，明天继续接口联调。', NULL, '图书馆三楼', '2026-11-26 23:18:00');
 
 -- lhx_moment_likes：10 条

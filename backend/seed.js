@@ -492,15 +492,15 @@ const lhxContacts = [
   { id: 6, wechatId: 'service_account', nickname: '服务号', remark: null, avatar: 'images/avatars/official-2.svg', kind: 'official', members: 0, region: null, signature: null, phone: null, email: null, tags: null, letter: 'F', starred: 0 },
   { id: 7, wechatId: 'wxpay', nickname: '微信支付', remark: null, avatar: 'images/avatars/pay.svg', kind: 'official', members: 0, region: null, signature: null, phone: null, email: null, tags: null, letter: 'W', starred: 0 },
   { id: 8, wechatId: 'filehelper', nickname: '文件传输助手', remark: null, avatar: 'images/avatars/helper.svg', kind: 'helper', members: 0, region: null, signature: null, phone: null, email: null, tags: null, letter: 'W', starred: 0 },
-  { id: 9, wechatId: 'baobao_1111', nickname: '宝～', remark: '宝～', avatar: 'images/avatars/avatar-7.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '慢慢来，比较快。', phone: '139 0013 9000', email: 'bao@lhx-weixin.cn', tags: '好友', letter: 'B', starred: 1 },
-  { id: 10, wechatId: 'product_helper', nickname: '产品小助手', remark: null, avatar: 'images/avatars/avatar-8.svg', kind: 'person', members: 0, region: '广东 深圳', signature: '有问题随时找我。', phone: null, email: 'helper@lhx-weixin.cn', tags: '工作', letter: 'C', starred: 0 },
-  { id: 11, wechatId: 'zhangming_92', nickname: '张明', remark: null, avatar: 'images/avatars/avatar-9.svg', kind: 'person', members: 0, region: '辽宁 沈阳', signature: '代码写得少，bug 就少。', phone: '137 0013 7000', email: 'zhangming@lhx-weixin.cn', tags: '同学', letter: 'Z', starred: 0 },
-  { id: 12, wechatId: 'lisiyuan_l', nickname: '李思远', remark: null, avatar: 'images/avatars/avatar-10.svg', kind: 'person', members: 0, region: '吉林 长春', signature: '今天也要早睡。', phone: null, email: 'lisiyuan@lhx-weixin.cn', tags: '同学', letter: 'L', starred: 0 },
-  { id: 13, wechatId: 'wangxiaoyu_w', nickname: '王小雨', remark: null, avatar: 'images/avatars/avatar-11.svg', kind: 'person', members: 0, region: '山东 青岛', signature: '认真生活，认真写代码。', phone: null, email: 'wangxiaoyu@lhx-weixin.cn', tags: '同学,项目', letter: 'W', starred: 0 },
+  { id: 9, wechatId: 'baobao_1111', nickname: '宝～', remark: '宝～', avatar: 'images/avatars/avatar-bao.jpg', kind: 'person', members: 0, region: '辽宁 大连', signature: '慢慢来，比较快。', phone: '139 0013 9000', email: 'bao@lhx-weixin.cn', tags: '好友', letter: 'B', starred: 1 },
+  { id: 10, wechatId: 'product_helper', nickname: '产品小助手', remark: null, avatar: 'images/avatars/avatar-bot.jpg', kind: 'person', members: 0, region: '广东 深圳', signature: '有问题随时找我。', phone: null, email: 'helper@lhx-weixin.cn', tags: '工作', letter: 'C', starred: 0 },
+  { id: 11, wechatId: 'zhangming_92', nickname: '张明', remark: null, avatar: 'images/avatars/avatar-zhangming.jpg', kind: 'person', members: 0, region: '辽宁 沈阳', signature: '代码写得少，bug 就少。', phone: '137 0013 7000', email: 'zhangming@lhx-weixin.cn', tags: '同学', letter: 'Z', starred: 0 },
+  { id: 12, wechatId: 'lisiyuan_l', nickname: '李思远', remark: null, avatar: 'images/avatars/avatar-lisiyuan.jpg', kind: 'person', members: 0, region: '吉林 长春', signature: '今天也要早睡。', phone: null, email: 'lisiyuan@lhx-weixin.cn', tags: '同学', letter: 'L', starred: 0 },
+  { id: 13, wechatId: 'wangxiaoyu_w', nickname: '王小雨', remark: null, avatar: 'images/avatars/avatar-wangxiaoyu.jpg', kind: 'person', members: 0, region: '山东 青岛', signature: '认真生活，认真写代码。', phone: null, email: 'wangxiaoyu@lhx-weixin.cn', tags: '同学,项目', letter: 'W', starred: 0 },
   { id: 14, wechatId: 'chengong_dev', nickname: '陈工', remark: '陈工', avatar: 'images/avatars/avatar-12.svg', kind: 'person', members: 0, region: '北京 海淀', signature: '先把接口文档写清楚。', phone: '136 0013 6000', email: 'chengong@lhx-weixin.cn', tags: '项目,前端', letter: 'C', starred: 0 },
-  { id: 15, wechatId: 'mama_family', nickname: '妈妈', remark: '妈妈', avatar: 'images/avatars/avatar-13.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '好好吃饭，早点睡觉。', phone: '135 0013 5000', email: null, tags: '家人', letter: 'M', starred: 1 },
-  { id: 16, wechatId: 'teacher_wang', nickname: '王老师', remark: '王老师', avatar: 'images/avatars/avatar-1.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '认真做事，踏实做人。', phone: null, email: 'wang@lhx-weixin.cn', tags: '老师', letter: 'W', starred: 1 },
-  { id: 17, wechatId: 'li_student', nickname: '李同学', remark: '李同学', avatar: 'images/avatars/avatar-2.svg', kind: 'person', members: 0, region: '辽宁 沈阳', signature: '图书馆常驻选手。', phone: null, email: null, tags: '同学', letter: 'L', starred: 0 },
+  { id: 15, wechatId: 'mama_family', nickname: '妈妈', remark: '妈妈', avatar: 'images/avatars/avatar-mama.jpg', kind: 'person', members: 0, region: '辽宁 大连', signature: '好好吃饭，早点睡觉。', phone: '135 0013 5000', email: null, tags: '家人', letter: 'M', starred: 1 },
+  { id: 16, wechatId: 'teacher_wang', nickname: '王老师', remark: '王老师', avatar: 'images/avatars/avatar-teacher.jpg', kind: 'person', members: 0, region: '辽宁 大连', signature: '认真做事，踏实做人。', phone: null, email: 'wang@lhx-weixin.cn', tags: '老师', letter: 'W', starred: 1 },
+  { id: 17, wechatId: 'li_student', nickname: '李同学', remark: '李同学', avatar: 'images/avatars/avatar-lixuesheng.jpg', kind: 'person', members: 0, region: '辽宁 沈阳', signature: '图书馆常驻选手。', phone: null, email: null, tags: '同学', letter: 'L', starred: 0 },
   { id: 18, wechatId: 'zhou_pm', nickname: '周产品', remark: '周产品', avatar: 'images/avatars/avatar-3.svg', kind: 'person', members: 0, region: '北京 朝阳', signature: '需求先对齐，再动手。', phone: '133 0013 3000', email: 'zhou@lhx-weixin.cn', tags: '工作,产品', letter: 'Z', starred: 0 },
   { id: 19, wechatId: 'brother_ge', nickname: '哥哥', remark: '哥哥', avatar: 'images/avatars/avatar-brother.jpg', kind: 'person', members: 0, region: '山东 济南', signature: '常回家看看。', phone: '132 0013 2000', email: null, tags: '家人', letter: 'G', starred: 0 },
   { id: 20, wechatId: 'courier_dl', nickname: '快递小哥', remark: '快递小哥', avatar: 'images/avatars/avatar-5.svg', kind: 'person', members: 0, region: '辽宁 大连', signature: '您的快递正在派送中。', phone: '131 0013 1000', email: null, tags: null, letter: 'K', starred: 0 },
@@ -567,9 +567,9 @@ const lhxMessages = [
   // 大东软互助交流群
   { conv: 2, sender: 'other', name: '辅导员-李老师', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '各位同学，本周五前把课程设计初稿交到学习通，注意格式统一。', time: '2026-12-03 13:36:00' },
   { conv: 2, sender: 'other', name: '陈工', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '收到', time: '2026-12-03 13:38:00' },
-  { conv: 2, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-11.svg', type: 'text', content: '请问初稿需要包含数据库设计吗？', time: '2026-12-03 13:52:00' },
+  { conv: 2, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-wangxiaoyu.jpg', type: 'text', content: '请问初稿需要包含数据库设计吗？', time: '2026-12-03 13:52:00' },
   { conv: 2, sender: 'other', name: '辅导员-李老师', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '需要，E-R 图和建表语句一并放进去。', time: '2026-12-03 13:55:00' },
-  { conv: 2, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-10.svg', type: 'text', content: '好的老师', time: '2026-12-03 14:14:00' },
+  { conv: 2, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-lisiyuan.jpg', type: 'text', content: '好的老师', time: '2026-12-03 14:14:00' },
 
   // 公众号
   { conv: 3, sender: 'other', type: 'text', content: '你关注的公众号更新了 2 篇文章', time: '2026-12-03 14:00:00' },
@@ -580,12 +580,12 @@ const lhxMessages = [
   { conv: 4, sender: 'other', name: '班长 umko', avatar: 'images/avatars/avatar-8.svg', type: 'text', content: '期末大作业的分组名单我发群里了，大家看一下有没有遗漏。', time: '2026-12-03 12:20:00' },
   { conv: 4, sender: 'other', name: '陈工', avatar: 'images/avatars/avatar-12.svg', type: 'text', content: '我们组三个人，选题是校园二手交易小程序。', time: '2026-12-03 12:26:00' },
   { conv: 4, sender: 'me', type: 'text', content: '可以，我做前端。', time: '2026-12-03 12:30:00' },
-  { conv: 4, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-11.svg', type: 'text', content: '那我负责接口和数据库。', time: '2026-12-03 12:38:00' },
+  { conv: 4, sender: 'other', name: '王小雨', avatar: 'images/avatars/avatar-wangxiaoyu.jpg', type: 'text', content: '那我负责接口和数据库。', time: '2026-12-03 12:38:00' },
 
   // 计算机24001聊天群
   { conv: 5, sender: 'other', name: '葛聪慧', avatar: 'images/avatars/avatar-6.svg', type: 'text', content: '素质学分没够的同学记得去补，截止到这周五。', time: '2026-12-03 10:28:00' },
-  { conv: 5, sender: 'other', name: '张明', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '收到，感谢提醒', time: '2026-12-03 10:31:00' },
-  { conv: 5, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-10.svg', type: 'text', content: '我差 0.5 分，下午去问下辅导员。', time: '2026-12-03 12:30:00' },
+  { conv: 5, sender: 'other', name: '张明', avatar: 'images/avatars/avatar-zhangming.jpg', type: 'text', content: '收到，感谢提醒', time: '2026-12-03 10:31:00' },
+  { conv: 5, sender: 'other', name: '李思远', avatar: 'images/avatars/avatar-lisiyuan.jpg', type: 'text', content: '我差 0.5 分，下午去问下辅导员。', time: '2026-12-03 12:30:00' },
 
   // 服务号
   { conv: 6, sender: 'other', type: 'text', content: '美团钱包：您有一笔支付成功提醒，金额 ¥23.50。', time: '2026-12-03 11:20:00' },
@@ -701,7 +701,7 @@ const lhxMessages = [
 
   // 摄影交流群
   { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'image', content: 'images/chat/chat-snowman.jpg', extra: { w: 408, h: 900 }, time: '2026-12-03 13:40:00' },
-  { conv: 16, sender: 'other', name: '咕咪', avatar: 'images/avatars/avatar-6.svg', type: 'text', content: '用的什么镜头？', time: '2026-12-03 13:41:00' },
+  { conv: 16, sender: 'other', name: '咕咪', avatar: 'images/avatars/avatar-gumi.jpg', type: 'text', content: '用的什么镜头？', time: '2026-12-03 13:41:00' },
   { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '24-70，光圈 8', time: '2026-12-03 13:42:00' },
   { conv: 16, sender: 'me', type: 'text', content: '构图真舒服', time: '2026-12-03 13:44:00' },
   { conv: 16, sender: 'other', name: '阿哲', avatar: 'images/avatars/avatar-9.svg', type: 'text', content: '下次一起去拍', time: '2026-12-03 13:45:00' },
@@ -724,11 +724,11 @@ lhxMessages.forEach((item) => {
 
 // ---------- 9. 朋友圈 ----------
 const lhxMoments = [
-  { id: 1, userId: 3, content: '期末周的第一杯咖啡，续命成功。', images: 'images/moments/m-3.svg', location: '大连 · 东软信息学院', time: '2026-12-03 09:12:00' },
-  { id: 2, userId: 2, content: '后山的秋天，随手一拍都是壁纸。', images: 'images/moments/m-1.svg,images/moments/m-2.svg,images/moments/m-4.svg', location: '大连 · 软件园', time: '2026-12-02 17:40:00' },
+  { id: 1, userId: 3, content: '期末周的第一杯咖啡，续命成功。', images: 'images/moments/m-coffee.jpg', location: '大连 · 东软信息学院', time: '2026-12-03 09:12:00' },
+  { id: 2, userId: 2, content: '后山的秋天，随手一拍都是壁纸。', images: 'images/moments/m-hill-1.jpg,images/moments/m-hill-2.jpg,images/moments/m-hill-3.jpg', location: '大连 · 软件园', time: '2026-12-02 17:40:00' },
   { id: 3, userId: 4, content: '跑完五公里，风有点凉，但很爽。', images: null, location: '大连 · 星海广场', time: '2026-12-02 07:20:00' },
-  { id: 4, userId: 5, content: '第一次做巴斯克，卖相还过得去吧？', images: 'images/moments/m-5.svg', location: '家里', time: '2026-11-28 20:05:00' },
-  { id: 5, userId: 6, content: '把收藏夹按主题重新整理了一遍，世界清静了。', images: 'images/moments/m-6.svg', location: null, time: '2026-11-27 22:10:00' },
+  { id: 4, userId: 5, content: '第一次做巴斯克，卖相还过得去吧？', images: 'images/moments/m-basque.jpg', location: '家里', time: '2026-11-28 20:05:00' },
+  { id: 5, userId: 6, content: '把收藏夹按主题重新整理了一遍，世界清静了。', images: 'images/moments/m-favorites.jpg', location: null, time: '2026-11-27 22:10:00' },
   { id: 6, userId: 2, content: '用原生 JS 把聊天窗口写完了，明天继续接口联调。', images: null, location: '图书馆三楼', time: '2026-11-26 23:18:00' },
 ];
 
